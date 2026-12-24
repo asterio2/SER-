@@ -71,6 +71,8 @@ td button,.cr button{border:0;background:none;padding:0;font:inherit;color:var(-
 #msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:6px;max-width:92vw;width:max-content;z-index:9}
 #msg:empty{display:none}#msg.mal{background:var(--mal)}
 .vo{margin-bottom:14px}
+.av{display:block;width:100%}.av b{color:var(--tinta)}.av .bm{margin:6px 0 2px}.gr h2{margin-bottom:8px}.gr .s{font-size:19px}.gr .bm{height:20px}
+.pla{border-left:5px solid var(--sol);background:#fff;border-radius:6px;padding:12px 14px;margin:14px 0}
 .ao{display:flex;gap:4px;font-weight:500;padding:12px 0;border-top:1px solid var(--linea);margin:0;cursor:pointer}.ao input{flex:none;margin-top:3px}
 .pas{list-style:none;counter-reset:p;margin:0 0 12px;padding:0;display:grid;gap:10px;max-width:68ch}.pas li{counter-increment:p;display:flex;gap:12px}.pas li:before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;display:grid;place-items:center}.ini{margin-top:16px;gap:9px}
 .kp.x{display:flex;flex-wrap:wrap}.kp.x div{flex:1 0 130px}
@@ -203,6 +205,9 @@ function apo(){var en=HE.indexOf('apoyo')>=0,g='';return'<section><h2>Apoyo a la
 function enviada(i){if(HE.indexOf(i)<0)HE.push(i);try{localStorage.setItem('ser'+K.slice(0,6),JSON.stringify(HE))}catch(e){}}
 function opi(i){return HE.indexOf(i)>=0?'<span class="es">'+et2('Opinión enviada','ve')+'<button class="b o m" data-sug="'+h(i)+'">Añadir algo</button></span>':'<button class="b o m" data-sug="'+h(i)+'">Dar mi opinión</button>'}
 function ti0(a){return a&&a!=='*'?els(a,'Tarea'):[]}
+// Plazo de la revisión (AAAA-MM-DD). Vacío: no se muestra.
+var PLAZO='';
+function pla(){if(!PLAZO)return'';var f=new Date(PLAZO+'T12:00:00'),h0=new Date();h0.setHours(12,0,0,0);var n=Math.round((f-h0)/864e5),t=f.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});return'<div class="pla"><b>'+(n<0?'El plazo terminó el '+t+'.':n===0?'El plazo termina hoy.':'Tienes hasta el '+t+'.')+'</b> '+(n>1?'Quedan '+n+' días. ':n===1?'Queda 1 día. ':'')+'<span class="s" style="display:block;margin-top:4px">Con lo que digáis prepararemos el siguiente paso: el reparto definitivo de tareas y su seguimiento.</span></div>'}
 function pas(l){return'<ol class="pas">'+l.map(function(x){return'<li><span><b>'+x[0]+'</b> '+x[1]+'</span></li>'}).join('')+'</ol>'}
 function turno(){
  if(D.perfil.edita==='*')return'';
@@ -219,7 +224,7 @@ function turno(){
 var P={
 inicio:function(){
  var mi=D.perfil.edita&&D.perfil.edita!=='*',vi=[['Mira la Secretaría Técnica','y dinos qué no cuadra.'],['Consulta el cronograma','general o solo el de una vocalía.']];
- return'<section><h1>Bienvenido al portal de la SER</h1><p style="margin-top:12px">Queremos ordenar entre todos qué hace cada vocalía y qué lleva la Secretaría Técnica. Es un borrador: nada está aprobado y tu opinión lo cambia. No evalúa a las personas.</p><h2 style="margin:20px 0 10px">Qué te pedimos</h2>'+
+ return'<section><h1>Bienvenido al portal de la SER</h1><p style="margin-top:12px">Queremos ordenar entre todos qué hace cada vocalía y qué lleva la Secretaría Técnica. Es un borrador: nada está aprobado y tu opinión lo cambia. No evalúa a las personas.</p>'+pla()+'<h2 style="margin:20px 0 10px">Qué te pedimos</h2>'+
  pas((mi?[['Entra en tu área','y abre cada función o tarea.'],['Elige una decisión','(mantener, modificar, eliminar…) y pulsa «Guardar revisión». Con eso basta. Horas, meses y notas son voluntarios.']]:[]).concat(vi))+
  (mi?'<p>No hace falta terminarlo de una vez: lo que guardes se queda guardado.</p>':'')+
  '<div class="es ini">'+(mi?'<button class="b" data-ir="mia">Ir a mi área</button>':'')+'<button class="b'+(mi?' o':'')+'" data-ir="reparto">Secretaría Técnica</button><button class="b o" data-ir="crono">Cronograma</button></div></section>'+turno()+'<section>'+cri()+'</section>'+
@@ -240,14 +245,13 @@ area:function(){
  s+='<section><h2>Observaciones</h2>'+(ed?'<form class="t" data-f="area" data-id="'+A+'" data-v="'+a.version+'">'+(D.perfil.edita==='*'?'<label>Responsable<input name="responsable" value="'+h(a.responsable)+'"></label>':'')+'<label>Observaciones generales<textarea name="observaciones">'+h(a.observaciones)+'</textarea></label><label><input type="checkbox" name="terminada"'+(a.terminada==='Sí'?' checked':'')+'>He terminado mi revisión</label><button class="b">Guardar observaciones</button></form>':'<div class="t">'+(br(a.observaciones)||'Sin observaciones todavía.')+'</div>')+'</section>';
  return s},
 cuadro:function(){
- var c={};D.listas.decisiones.forEach(function(x){c[x]=0});D.elementos.forEach(function(e){c[e.decision]=(c[e.decision]||0)+1});
- var s='<section><h1>Cuadro de mando</h1><p style="margin-top:10px">Estado de la revisión organizativa. No mide el cumplimiento de las tareas: no hay datos de ejecución documentados.</p>'+kpis()+'</section>';
- s+='<section><h2>Resultado de la revisión</h2><div class="kp x">'+Object.keys(c).filter(function(x){return c[x]||x==='Por revisar'||x==='Mantener'||x==='Modificar'}).map(function(x){return kpi(c[x],x.toLowerCase())}).join('')+'</div></section>';
- s+=carga()+'<section><button class="b" data-ir="reparto">Ver qué lleva cada persona</button></section>';
- s+='<section><h2>Por áreas</h2><div class="ta"><table><thead><tr><th>Área</th><th>Funciones</th><th>Tareas</th><th>Revisadas</th><th>Propuestas</th><th>Dificultades</th></tr></thead><tbody>'+D.areas.map(function(a){var l=els(a.id);return'<tr><td><button data-area="'+a.id+'">'+h(a.nombre)+'</button></td><td>'+els(a.id,'Función').length+'</td><td>'+els(a.id,'Tarea').length+'</td><td>'+rev(l)+'/'+l.length+'</td><td>'+regs(a.id,'Propuesta').length+'</td><td>'+regs(a.id,'Dificultad').length+'</td></tr>'}).join('')+'</tbody></table></div></section>';
- filtro=filtro||'Decisión pendiente';
- s+='<section><h2>Registros de todas las áreas</h2><label style="max-width:340px">Mostrar<select id="fil">'+op(D.listas.tipos,filtro)+'</select></label><div class="t">'+(regs('',filtro).map(function(r){return registro(r,1)}).join('')||'<p>Sin registros.</p>')+'</div></section>';
- return s},
+ var c={},T=D.elementos,av=function(l,x){var n=rev(l),q=l.length?Math.round(n/l.length*100):0;return'<div class="av"><span class="s">'+(!l.length?'Sin funciones ni tareas todavía':n?'<b>'+n+' de '+l.length+'</b> revisadas · '+q+' %':'<b>0 de '+l.length+'</b> · Sin empezar')+'</span><span class="bm" role="img" aria-label="'+q+' % revisado"><i style="width:'+q+'%"></i></span></div>'};
+ T.forEach(function(x){if(x.decision&&x.decision!=='Por revisar')c[x.decision]=(c[x.decision]||0)+1});
+ var de=D.listas.decisiones.filter(function(x){return c[x]}),pe=regs('','Decisión pendiente').filter(function(r){return r.estado!=='Resuelta'}).length;filtro=filtro||'Decisión pendiente';
+ return'<section><h1>Cuadro de mando</h1><p style="margin-top:10px">Cuánto llevamos revisado entre todos. Se actualiza solo cada vez que alguien guarda una revisión.</p><div class="t gr"><h2>Avance de la revisión</h2>'+av(T)+'</div><p class="s" style="margin-top:10px">Mide lo revisado, no el trabajo hecho ni a las personas.</p></section>'+
+ '<section><h2>Por vocalías y áreas</h2><div class="g">'+D.areas.map(function(a){var l=els(a.id),f=els(a.id,'Función').length,t=els(a.id,'Tarea').length,u=l.filter(function(e){return e.decision!=='Por revisar'}).map(function(e){return e.actualizado||''}).sort().pop();return'<button class="t" data-area="'+a.id+'"><h3>'+h(a.nombre)+'</h3><span class="s">'+f+(f===1?' función':' funciones')+' · '+t+(t===1?' tarea':' tareas')+'</span>'+av(l)+(u?'<span class="s">Último cambio: '+h(u.slice(0,10).split('-').reverse().join('/'))+'</span>':'')+'</button>'}).join('')+'</div></section>'+
+ '<section><h2>Qué se ha decidido</h2>'+(de.length?'<div class="kp x">'+de.map(function(x){return kpi(c[x],x.toLowerCase())}).join('')+'</div>':'<div class="t">Todavía no se ha revisado nada.</div>')+'</section>'+
+ '<section><h2>Cuestiones y propuestas</h2><details class="t" data-d="regs"'+(abiertos.regs?' open':'')+'><summary><b>'+pe+(pe===1?' cuestión':' cuestiones')+' por decidir</b><span class="s">Pulsa para verlas, junto con las propuestas y las dificultades.</span></summary><div class="c"><label style="max-width:340px">Mostrar<select id="fil">'+op(D.listas.tipos,filtro)+'</select></label>'+(regs('',filtro).map(function(r){return registro(r,1)}).join('')||'<p>Sin registros.</p>')+'</div></details></section>'},
 reparto:function(){return'<section><h1>Qué lleva cada persona de la Secretaría Técnica</h1></section>'+reparto()+carga()},
 mis:function(){
  var p=D.perfil.puesto,x=D.perfil.id.toLowerCase(),l=els('','Tarea').filter(function(e){return!nueva(e)||ofi(e)}).sort(function(a,b){return he(b)-he(a)});
@@ -347,7 +351,7 @@ document.addEventListener('submit',function(e){
 });
 document.addEventListener('change',function(e){
  if(e.target.id==='cva'){CA=e.target.value;pinta();$('cva').focus()}
- if(e.target.id==='fil'){filtro=e.target.value;pinta();$('fil').focus()}
+ if(e.target.id==='fil'){filtro=e.target.value;abiertos.regs=true;pinta();$('fil').focus()}
  var r=e.target.dataset.reg;if(r){e.target.disabled=true;api('registro',{id:r,version:e.target.dataset.v,estado:e.target.value},function(x){D=x;pinta();avisar('Estado actualizado.')},function(m){if(m)pinta()})}
 });
 document.addEventListener('click',function(e){
