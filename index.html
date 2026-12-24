@@ -111,7 +111,6 @@ var TS='Sugerencia sobre la previsión';
 var RE=['','No pasa nada','Causa molestias','Es grave'];
 var PU=['','Jornada completa','Media jornada','Las dos'];
 function pn(p){return p==='Las dos'?'Compartidas entre las dos':(D.oficina&&D.oficina.nombres&&D.oficina.nombres[p])||p||'Sin puesto indicado'}
-function pj(p){return p==='Jornada completa'||p==='Media jornada'?'<div class="s">'+p+'</div>':''}
 function capa(p){return D.oficina.horas*(p==='Media jornada'?.5:1)}
 function he(e){return nueva(e)?hn(e.horas):hv(e)}
 function ap(n){return'unas '+nu(n<100?Math.round(n):Math.round(n/50)*50)}
@@ -129,18 +128,23 @@ function carga(){
  '<div class="ta" style="margin:14px 0"><table><thead><tr><th>Puesto</th><th>Propuesta</th></tr></thead><tbody>'+[['Jornada completa',J],['Media jornada',J/2],['',0]].filter(function(x){return x[1]||pu[x[0]]}).map(function(x){return'<tr><td>'+h(pn(x[0]))+(x[1]?'<div class="s">'+x[0]+'</div>':'')+'</td><td>'+ap(pu[x[0]])+'</td></tr>'}).join('')+'</tbody></table></div>'+
  (ld?'<p class="s">Cada puesto incluye la mitad de las '+nu(ld)+' horas compartidas.</p>':'')+(sin?'<div class="aviso">'+(sin===1?'Hay 1 tarea propuesta para la Oficina sin horas estimadas. No está sumada.':'Hay '+sin+' tareas propuestas para la Oficina sin horas estimadas. No están sumadas.')+'</div>':'')+
  '<p class="s">Jornada: '+h(D.oficina.fuente)+'. El Manual es de 2023 y no precisa que sus horas sean anuales: se interpretan así. Las áreas que no aparecen no tienen horas registradas. Proponer una tarea no la asigna: el Equipo de Gestión programa y prioriza el trabajo de la Oficina.</p></section>'}
+function asig(p){return D.elementos.filter(function(e){return e.clase==='Tarea'&&(!nueva(e)||ofi(e))&&(e.puesto||'')===p}).sort(function(a,b){return he(b)-he(a)})}
+function pasos(e){var i='r'+e.id,d=e.detalle.split('\n').filter(Boolean);
+ return'<details class="t" data-d="'+h(i)+'"'+(abiertos[i]?' open':'')+'><summary><b>'+h(e.titulo)+'</b><span class="es"><span class="s">'+h([e.ritmo,mesesT(e)].filter(Boolean).join(': ')||'Ritmo por decidir')+' · unas '+nu(he(e))+' h al año</span>'+(nueva(e)?et2('Nueva','am'):'')+'</span></summary><div class="c">'+(d.length?'<p><b>Pasos</b></p><ol style="margin:0 0 10px;padding-left:22px">'+d.map(function(y){return'<li>'+h(y)+'</li>'}).join('')+'</ol>':'')+(e.notaCalendario?'<p class="s">'+h(e.notaCalendario)+'</p>':'')+'<span class="es"><button class="b o m" data-area="'+e.area+'">Ver el área</button><button class="b o m" data-sug="'+h(e.id)+'">Sugerir un cambio</button></span></div></details>'}
+function tst(){return'<div class="g">'+['Jornada completa','Media jornada'].map(function(p){var x=asig(p),a=[];x.forEach(function(e){var n=area(e.area).nombre;if(a.indexOf(n)<0)a.push(n)});return'<button class="t" data-ir="reparto"><h3>'+h(pn(p))+'</h3><span class="s">'+p+'</span><span>'+x.length+' tareas propuestas</span><span class="s">'+h(a.join(', '))+'</span></button>'}).join('')+'</div>'}
 function reparto(){
- var l=D.elementos.filter(function(e){return e.clase==='Tarea'&&(!nueva(e)||ofi(e))});
- return'<section><h2>Reparto de tareas por puesto</h2><div class="aviso" style="background:var(--ambarc)"><b>Primer borrador, sin validar.</b> Es una propuesta para empezar a hablar, no un encargo. Las horas rebajadas solo se cumplen si se aplican los cambios que se explican en cada tarea. La revisan las vocalías y la Oficina, y decide el Equipo de Gestión.</div><p><b>Criterio propuesto:</b> la animación es propia de cada vocal y normalmente no se delega. A la Oficina se le puede pedir la ejecución administrativa, el seguimiento y el control de plazos de cada vocalía.</p><button class="b" data-sug="">Sugerir un cambio en esta previsión</button>'+PU.slice(1).concat('').map(function(p){var x=l.filter(function(e){return(e.puesto||'')===p}).sort(function(a,b){return hv(b)-hv(a)});if(!x.length)return'';return'<h3 style="margin:18px 0 8px">'+h(pn(p))+pj(p)+'</h3><div class="ta"><table><thead><tr><th>Tarea</th><th>Manual</th><th>Propuesta</th></tr></thead><tbody>'+x.map(function(e){return'<tr><td><button data-area="'+e.area+'">'+h(e.titulo)+'</button></td><td>'+(nueva(e)?'Nueva':nu(hn(e.horas)))+'</td><td>'+nu(hv(e))+'</td></tr>'}).join('')+'<tr><td><b>Total</b></td><td></td><td><b>'+nu(x.reduce(function(t,e){return t+hv(e)},0))+'</b></td></tr></tbody></table></div>'}).join('')+'</section>'}
+ return'<section><div class="aviso" style="background:var(--ambarc)"><b>Primer borrador, sin validar.</b> Es una propuesta para empezar a hablar, no un encargo. Lo revisan la Secretaría Técnica y las vocalías, y decide el Equipo de Gestión.</div><p><b>Criterio propuesto:</b> cada persona lleva áreas completas, de principio a fin. La animación es propia de cada vocal. Pulsa una tarea para ver sus pasos.</p><span class="es"><button class="b" data-sug="">Sugerir un cambio en el reparto</button>'+(D.perfil.edita==='*'?'<button class="b o" data-ir="contraste">Ver sus respuestas</button>':'')+'</span></section>'+
+ PU.slice(1).concat('').map(function(p){var x=asig(p);if(!x.length)return'';return'<section><h2>'+h(pn(p))+'</h2><p class="s">'+(capaz(p)?p+' · ':'')+x.length+(x.length===1?' tarea':' tareas')+'</p>'+D.areas.map(function(a){var y=x.filter(function(e){return e.area===a.id});return y.length?'<h3 style="margin:16px 0 8px">'+h(a.nombre)+'</h3>'+y.map(pasos).join(''):''}).join('')+'</section>'}).join('')}
+function capaz(p){return p==='Jornada completa'||p==='Media jornada'}
 function sit(a){return a.terminada==='Sí'?'Revisión terminada':a.situacion}
 function ir(v,a){V=v;A=a||'';pinta();window.scrollTo(0,0);$('v').focus({preventScroll:true})}
 function kpi(n,t){return'<div><b>'+n+'</b><span>'+t+'</span></div>'}
 
 function nav(){
- var n=[['inicio','Inicio'],['areas','Vocalías'],['cuadro','Cuadro de mando'],['crono','Cronograma'],['docs','Documentos'],['aportar','Aportar']];
+ var n=[['inicio','Inicio'],['areas','Vocalías'],['reparto','Secretaría Técnica'],['cuadro','Cuadro de mando'],['crono','Cronograma'],['docs','Documentos'],['aportar','Aportar']];
  if(D.perfil.edita&&D.perfil.edita!=='*')n.splice(1,0,['mia','Mi área']);
  if(D.perfil.puesto)n=[['mis','Mis tareas'],['reparto','Reparto'],['crono','Cronograma'],['aportar','Aportar']];
- if(D.perfil.edita==='*')n.splice(4,0,['contraste','Contraste']);
+ if(D.perfil.edita==='*')n.splice(5,0,['contraste','Contraste']);
  if(D.perfil.edita==='*')n.push(['admin','Gestión del portal']);
  $('nav').innerHTML=n.map(function(x){var on=x[0]==='mia'?(V==='area'&&A===D.perfil.edita):x[0]===V||(V==='area'&&x[0]==='areas'&&A!==D.perfil.edita);return'<button data-ir="'+x[0]+'"'+(on?' aria-current="page"':'')+'>'+x[1]+'</button>'}).join('');
  $('perfil').innerHTML='<b>'+h(D.perfil.nombre)+'</b>'+(D.perfil.edita==='*'?'Edita todas las áreas':D.perfil.edita?'Consulta todo y edita su área':D.perfil.puesto?D.perfil.puesto:'Solo consulta');
@@ -163,15 +167,15 @@ function turno(){
  var s='<section><h2>Qué te toca a ti</h2>',n=0,ca=function(t,x){n++;s+='<div class="t" style="margin-bottom:9px"><h3>'+n+'. '+t+'</h3>'+x+'</div>'};
  if(mi)ca('Revisar tu área','<p style="margin:8px 0">'+(!l.length?'Aún no tiene funciones ni tareas en la documentación. Añade las que hacéis.':pe.length?'Faltan '+pe.length+' de '+l.length+' funciones y tareas por revisar.'+(ti?' En '+ti+(ti===1?' tarea':' tareas')+' falta confirmar además los tiempos y el seguimiento.':''):'Todo revisado.'+(ti?' En '+ti+(ti===1?' tarea':' tareas')+' falta confirmar los tiempos y el seguimiento.':''))+'</p><button class="b" data-ir="mia">Ir a mi área</button>');
  if(de.length)ca('Cuestiones por decidir que te afectan',de.map(function(r){return'<div class="r"><p>'+h(r.texto)+'</p>'+opi(r.id)+'</div>'}).join(''));
- ca('El reparto de la Secretaría Técnica','<p style="margin:8px 0">Las horas y el reparto son un borrador. Míralo y dinos qué no cuadra.</p><span class="es"><button class="b" data-ir="cuadro">Ver el reparto</button><button class="b o" data-sug="">Hacer una sugerencia</button></span>');
+ ca('El reparto de la Secretaría Técnica','<p style="margin:8px 0">Las horas y el reparto son un borrador. Míralo y dinos qué no cuadra.</p><span class="es"><button class="b" data-ir="reparto">Ver el reparto</button><button class="b o" data-sug="">Hacer una sugerencia</button></span>');
  return s+'<p class="s">Tus opiniones y sugerencias solo las lee la administración del portal, que lleva Asterio Gaitero.'+(D.perfil.edita?' Lo que guardes en tu área lo ven todos.':' Con tu enlace no se modifica ninguna ficha.')+'</p></section>'}
 
 var P={
 inicio:function(){
  return'<section><h1>Organizarnos mejor, entre todos</h1><p style="margin-top:12px">Este portal reúne las funciones y tareas de la Secretaría Ejecutiva Regional para que cada responsable revise las suyas, conozca las de los demás y proponga mejoras. No evalúa a las personas.</p></section>'+turno()+
- '<section><h2>Situación actual</h2>'+kpis()+'</section><section><h2>Vocalías y responsabilidades</h2>'+tarjetas()+'</section>'+
+ '<section><h2>Situación actual</h2>'+kpis()+'</section><section><h2>Vocalías y responsabilidades</h2>'+tarjetas()+'</section><section><h2>Secretaría Técnica</h2>'+tst()+'</section>'+
  '<section><h2>Funciones de la SER como órgano colegiado</h2><div class="t"><ul style="margin:0 0 10px;padding-left:20px">'+D.organo.funciones.map(function(x){return'<li>'+h(x)+'</li>'}).join('')+'</ul><p class="s" style="margin:0">'+h(D.organo.fuente)+'</p></div></section>'},
-areas:function(){return'<section><h1>Vocalías y responsabilidades</h1><p style="margin-top:10px">Elige un área para ver sus funciones, tareas y propuestas.</p>'+tarjetas()+'</section>'},
+areas:function(){return'<section><h1>Vocalías y responsabilidades</h1><p style="margin-top:10px">Elige un área para ver sus funciones, tareas y propuestas.</p>'+tarjetas()+'</section><section><h2>Secretaría Técnica</h2>'+tst()+'</section>'},
 area:function(){
  var a=area(A),ed=edita(A),l=els(A),f=els(A,'Función'),t=els(A,'Tarea');
  var s='<section><button class="b o m vo" data-ir="'+(D.perfil.puesto?'reparto">Volver al reparto':'areas">Todas las áreas')+'</button><h1>'+h(a.nombre)+'</h1><p style="margin:8px 0">'+h(a.responsable||'Responsable pendiente de incorporar')+'</p><p class="es">'+et(sit(a))+'<span class="s">'+rev(l)+' de '+l.length+' revisadas</span></p>'+(a.nota?'<div class="aviso">'+br(a.nota)+'</div>':'')+(ed?'<div class="aviso">Abre cada función o tarea y elige si conviene mantenerla, modificarla, completarla o reorganizarla. Tus cambios son propuestas.</div>':'<p class="s">Tu enlace permite consultar esta área, sin modificarla. Abre una ficha para dar tu opinión.</p>')+'</section>';
@@ -187,12 +191,12 @@ cuadro:function(){
  var c={};D.listas.decisiones.forEach(function(x){c[x]=0});D.elementos.forEach(function(e){c[e.decision]=(c[e.decision]||0)+1});
  var s='<section><h1>Cuadro de mando</h1><p style="margin-top:10px">Estado de la revisión organizativa. No mide el cumplimiento de las tareas: no hay datos de ejecución documentados.</p>'+kpis()+'</section>';
  s+='<section><h2>Resultado de la revisión</h2><div class="kp x">'+Object.keys(c).filter(function(x){return c[x]||x==='Por revisar'||x==='Mantener'||x==='Modificar'}).map(function(x){return kpi(c[x],x.toLowerCase())}).join('')+'</div></section>';
- s+=carga()+reparto();
+ s+=carga()+'<section><button class="b" data-ir="reparto">Ver qué lleva cada persona</button></section>';
  s+='<section><h2>Por áreas</h2><div class="ta"><table><thead><tr><th>Área</th><th>Funciones</th><th>Tareas</th><th>Revisadas</th><th>Propuestas</th><th>Dificultades</th></tr></thead><tbody>'+D.areas.map(function(a){var l=els(a.id);return'<tr><td><button data-area="'+a.id+'">'+h(a.nombre)+'</button></td><td>'+els(a.id,'Función').length+'</td><td>'+els(a.id,'Tarea').length+'</td><td>'+rev(l)+'/'+l.length+'</td><td>'+regs(a.id,'Propuesta').length+'</td><td>'+regs(a.id,'Dificultad').length+'</td></tr>'}).join('')+'</tbody></table></div></section>';
  filtro=filtro||'Decisión pendiente';
  s+='<section><h2>Registros de todas las áreas</h2><label style="max-width:340px">Mostrar<select id="fil">'+op(D.listas.tipos,filtro)+'</select></label><div class="t">'+(regs('',filtro).map(function(r){return registro(r,1)}).join('')||'<p>Sin registros.</p>')+'</div></section>';
  return s},
-reparto:function(){return'<section><h1>Reparto propuesto</h1></section>'+carga()+reparto()},
+reparto:function(){return'<section><h1>Qué lleva cada persona de la Secretaría Técnica</h1></section>'+reparto()+carga()},
 mis:function(){
  var p=D.perfil.puesto,x=D.perfil.id.toLowerCase(),l=els('','Tarea').filter(function(e){return!nueva(e)||ofi(e)}).sort(function(a,b){return he(b)-he(a)});
  var mi=l.filter(function(e){return e.puesto===p||e.puesto==='Las dos'}),ot=l.filter(function(e){return mi.indexOf(e)<0}),re=l.filter(function(e){return e[x+'Hace']});
