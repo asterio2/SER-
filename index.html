@@ -85,12 +85,15 @@ var $=function(i){return document.getElementById(i)};
 function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function br(s){return h(s).replace(/\n/g,'<br>')}
 function avisar(t,mal){var m=$('msg');m.className=mal?'mal':'';m.textContent=t;clearTimeout(avisar.t);avisar.t=setTimeout(function(){m.textContent=''},mal?7000:3000)}
-function api(acc,d,ok,fin){
- var c=new AbortController(),t=setTimeout(function(){c.abort()},45000);
+function api(acc,d,ok,fin,n){
+ var lee=acc==='cargar'||acc==='enlaces',c=new AbortController(),t=setTimeout(function(){c.abort()},lee?20000:45000);n=n||0;
  // Sin credenciales: Google no mira qué cuentas hay abiertas en el móvil.
  fetch(API,{method:'POST',credentials:'omit',signal:c.signal,body:JSON.stringify({k:K,accion:acc,d:d})}).then(function(r){return r.json()}).then(function(r){
   clearTimeout(t);if(!r.ok){avisar(r.error,1);if(fin)fin(1);return}ok(r.datos);if(fin)fin()
- },function(){clearTimeout(t);avisar('No hay conexión con el portal. Si estabas guardando, actualiza la página y comprueba si se guardó.',1);if(fin)fin(1)})}
+ },function(){clearTimeout(t);
+  // Solo se repiten las lecturas: repetir un guardado podría duplicarlo.
+  if(lee&&n<3){setTimeout(function(){api(acc,d,ok,fin,n+1)},1200*(n+1));return}
+  avisar(lee?'No hay conexión con el portal.':'No sabemos si se ha guardado. Actualiza la página y compruébalo antes de repetirlo.',1);if(fin)fin(2)})}
 function enlaces(r){var b=location.href.split('#')[0];return r.map(function(x){x.url=b+(x.url.indexOf('?k=')<0?'':'#k='+x.url.split('?k=')[1]);return x})}
 function area(id){return D.areas.filter(function(a){return a.id===id})[0]||{nombre:id}}
 function edita(id){return D.perfil.edita==='*'||(D.perfil.edita&&D.perfil.edita===id)}
@@ -193,6 +196,6 @@ document.addEventListener('click',function(e){
  else if(d.renueva){if(d.seguro){b.disabled=true;api('renovar',{perfil:d.renueva},function(r){EN=enlaces(r);pinta();avisar('Enlace renovado. El anterior ya no funciona.')})}else{d.seguro=1;b.textContent='Confirmar renovación'}}
 });
 if(!K){$('nav').parentNode.style.display='none';$('v').innerHTML='<section><h1>Portal de la Secretaría Ejecutiva Regional</h1><p style="margin-top:12px">Piloto para revisar, entre todos, las funciones, las tareas y la coordinación de la SER.</p><div class="t"><h3>Entra con tu enlace personal</h3><p style="margin:8px 0 0">Cada responsable recibe el suyo por WhatsApp. Si no lo encuentras, pídelo a la administración del portal.</p></div></section>'}
-else api('cargar',{},function(r){D=r;pinta()},function(m){if(m){$('nav').parentNode.style.display='none';$('v').innerHTML='<section><h1>No hemos podido abrir el portal</h1><p style="margin-top:12px">Vuelve a abrir tu enlace. Si sigue fallando, puede que se haya renovado: pide el nuevo a la administración del portal.</p></section>'}});
+else api('cargar',{},function(r){D=r;pinta()},function(m){if(m){$('nav').parentNode.style.display='none';$('v').innerHTML='<section><h1>'+(m===1?'Este enlace ya no es válido':'No hemos podido abrir el portal')+'</h1><p style="margin-top:12px">'+(m===1?'Puede que se haya renovado. Pide el nuevo a la administración del portal.':'Comprueba tu conexión a internet y vuelve a intentarlo.')+'</p>'+(m===1?'':'<button class="b" onclick="location.reload()">Reintentar</button>')+'</section>'}});
 addEventListener('hashchange',function(){location.reload()});
 </script></body></html>
