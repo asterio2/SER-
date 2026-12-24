@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Portal SER · Piloto</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="description" content="Piloto de la Secretaría Ejecutiva Regional"><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#1c2836;--gris:#566273;--linea:#d9dee5;--fondo:#f3f5f8;--carmin:#a3172b;--azul:#1f4e79;--azulc:#e6eef6;--verde:#256b45;--ambar:#8a5a00;--ambarc:#fdf3dc}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:18px/1.45 "Alegreya Sans","Segoe UI",system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:27px}h3{font-size:20px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:var(--azul)}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+.piloto{background:var(--ambarc);color:var(--ambar);font-weight:500;font-size:16px;padding:7px 0}
+header{background:#fff;border-bottom:1px solid var(--linea)}
+header .w{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.marca{flex:1;min-width:200px;border-left:5px solid var(--carmin);padding-left:12px}
+.marca b{font:700 21px/1.1 Alegreya,Georgia,serif;display:block}
+.marca span{font-size:15px;color:var(--gris)}
+.perfil{font-size:15px;color:var(--gris);text-align:right}
+.perfil b{color:var(--tinta);display:block}
+nav{background:#fff;border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:5}
+nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{border:0;background:none;padding:12px 11px;font-family:inherit;font-size:17px;font-weight:500;line-height:1;color:var(--gris);border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer}
+nav button[aria-current=page]{color:var(--carmin);border-color:var(--carmin)}
+main.w{padding-top:26px;padding-bottom:60px}main:focus{outline:0}
+section{margin-bottom:36px}
+section>h2{margin-bottom:12px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.t{background:#fff;border:1px solid var(--linea);border-radius:8px;padding:16px}
+button.t{font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:7px}
+button.t:hover{border-color:var(--azul)}
+.s{color:var(--gris);font-size:16px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:8px;overflow:hidden}
+.kp div{background:#fff;padding:14px}
+.kp b{font:700 33px/1 Alegreya,Georgia,serif;display:block;font-variant-numeric:lining-nums tabular-nums}
+.kp span{font-size:16px;color:var(--gris);line-height:1.2;display:block;margin-top:5px}
+.e{display:inline-block;font-size:14px;font-weight:500;line-height:1.2;padding:3px 8px;border-radius:4px;background:#e9edf2;color:#3c4858}
+.e.az{background:var(--azulc);color:var(--azul)}.e.am{background:var(--ambarc);color:var(--ambar)}.e.ve{background:#e3f1e9;color:var(--verde)}.e.ca{background:#f8e6e9;color:var(--carmin)}
+.es{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+details.t{padding:0;margin-bottom:9px}
+details.t>summary{padding:13px 16px;cursor:pointer;list-style:none;display:grid;gap:6px}
+details.t>summary::-webkit-details-marker{display:none}
+details.t>summary b{font-weight:700}
+.c{padding:14px 16px 16px;border-top:1px solid var(--linea)}
+.c ul{margin:0 0 12px;padding-left:20px}
+dl{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:16px}
+dt{color:var(--gris)}dd{margin:0}
+label{display:block;font-weight:500;font-size:16px;margin-bottom:12px}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;color:var(--tinta);background:#fff;border:1px solid #9aa6b4;border-radius:6px;padding:9px 10px}
+textarea{min-height:90px;resize:vertical}
+input[type=checkbox]{display:inline-block;width:20px;height:20px;margin:0 8px 0 0;vertical-align:-4px}
+.f{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.b{font-family:inherit;font-size:17px;font-weight:500;line-height:1;border:1px solid var(--azul);background:var(--azul);color:#fff;border-radius:6px;padding:12px 16px;cursor:pointer}
+.b.o{background:#fff;color:var(--azul)}.b.m{padding:9px 12px;font-size:16px}
+.b:disabled{opacity:.55}
+:focus-visible{outline:3px solid #6aa5dc;outline-offset:2px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:17px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--linea);text-align:right;font-variant-numeric:lining-nums tabular-nums}
+th{font-size:15px;color:var(--gris);font-weight:500;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+td button{border:0;background:none;padding:0;font:inherit;color:var(--azul);text-decoration:underline;cursor:pointer;text-align:left}
+.ta{overflow-x:auto;border:1px solid var(--linea);border-radius:8px}
+.aviso{border-radius:6px;padding:11px 14px;background:var(--azulc);margin-bottom:14px}
+.r{border-top:1px solid var(--linea);padding:12px 0}.r:first-of-type{border-top:0}
+.r p{margin:5px 0 4px}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:6px;max-width:92vw;width:max-content;z-index:9}
+#msg:empty{display:none}#msg.mal{background:var(--carmin)}
+.vo{margin-bottom:14px}
+.kp.x{display:flex;flex-wrap:wrap}.kp.x div{flex:1 0 130px}
+@media(max-width:560px){.kp{grid-template-columns:1fr 1fr}nav{position:static}nav .w{display:grid;grid-template-columns:repeat(3,auto);padding:0 6px}nav button{padding:11px 6px;font-size:16px}.perfil{text-align:left;padding-left:17px}.ta table{font-size:16px}th,td{padding:9px 8px}}
+</style></head><body>
+<div class="piloto"><div class="w">Piloto pendiente de validación institucional. Las propuestas no son acuerdos.</div></div>
+<header><div class="w"><div class="marca"><b>Portal SER</b><span>Salesianos Cooperadores · Región Ibérica</span></div><div class="perfil" id="perfil"></div></div></header>
+<nav aria-label="Secciones"><div class="w" id="nav"></div></nav>
+<main class="w" id="v" tabindex="-1"><p>Cargando el portal…</p></main>
+<div id="msg" role="status"></div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbzvK-e4h20273dx_zvJZoaq9I7EwV3mwAqMnrXzN9rV-WHmaeinS1q3NbdD_4K6C68y/exec';
+var K=(location.hash.match(/^#k=([a-f0-9]{32})$/)||[])[1]||'',D=null,V='inicio',A='',abiertos={},borr={},EN=null,filtro='';
+var EJ=['','Oficina Técnica','Mi vocalía','Compartida','Otra responsabilidad','Por definir','No procede'];
+var SU=['','Mi vocalía','Secretaría Regional','Administración','Información y Comunicación','Consejero Mundial','Equipo de Gestión','Otra responsabilidad','Por definir','No procede'];
+var $=function(i){return document.getElementById(i)};
+function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function br(s){return h(s).replace(/\n/g,'<br>')}
+function avisar(t,mal){var m=$('msg');m.className=mal?'mal':'';m.textContent=t;clearTimeout(avisar.t);avisar.t=setTimeout(function(){m.textContent=''},mal?7000:3000)}
+function api(acc,d,ok,fin){
+ var c=new AbortController(),t=setTimeout(function(){c.abort()},45000);
+ // Sin credenciales: Google no mira qué cuentas hay abiertas en el móvil.
+ fetch(API,{method:'POST',credentials:'omit',signal:c.signal,body:JSON.stringify({k:K,accion:acc,d:d})}).then(function(r){return r.json()}).then(function(r){
+  clearTimeout(t);if(!r.ok){avisar(r.error,1);if(fin)fin(1);return}ok(r.datos);if(fin)fin()
+ },function(){clearTimeout(t);avisar('No hay conexión con el portal. Si estabas guardando, actualiza la página y comprueba si se guardó.',1);if(fin)fin(1)})}
+function enlaces(r){var b=location.href.split('#')[0];return r.map(function(x){x.url=b+(x.url.indexOf('?k=')<0?'':'#k='+x.url.split('?k=')[1]);return x})}
+function area(id){return D.areas.filter(function(a){return a.id===id})[0]||{nombre:id}}
+function edita(id){return D.perfil.edita==='*'||(D.perfil.edita&&D.perfil.edita===id)}
+function els(a,c){return D.elementos.filter(function(e){return(!a||e.area===a)&&(!c||e.clase===c)})}
+function vivo(r){return r.estado!=='Retirada'}
+function regs(a,t){return D.registros.filter(function(r){return vivo(r)&&(!a||r.area===a)&&(!t||r.tipo===t)})}
+function cu(a){var f=els(a,'Función').length,t=els(a,'Tarea').length,l=els(a);return l.length?f+(f===1?' función':' funciones')+' · '+t+(t===1?' tarea':' tareas')+' · '+rev(l)+' de '+l.length+' revisadas':'Funciones y tareas por incorporar'}
+function rev(l){return l.filter(function(e){return e.decision!=='Por revisar'}).length}
+function op(l,s,z){return l.map(function(x){return'<option value="'+h(x)+'"'+(x===s?' selected':'')+'>'+h(x||z||'Sin indicar')+'</option>'}).join('')}
+function et(t){var c={'Institucional':'az','Acuerdo':'ve','Encargo en acta':'am','Propuesta':'am','Dificultad':'ca','Coordinación':'az','Posible duplicidad':'am','Decisión pendiente':'ca','Pendiente de incorporar':'am','Pendiente de revisión':'am','Por revisar':'','Mantener':'ve','Resuelta':'ve'}[t];return'<span class="e '+(c===undefined?'az':c)+'">'+h(t)+'</span>'}
+function sit(a){return a.terminada==='Sí'?'Revisión terminada':a.situacion}
+function ir(v,a){V=v;A=a||'';pinta();window.scrollTo(0,0);$('v').focus({preventScroll:true})}
+function kpi(n,t){return'<div><b>'+n+'</b><span>'+t+'</span></div>'}
+
+function nav(){
+ var n=[['inicio','Inicio'],['areas','Vocalías'],['cuadro','Cuadro de mando'],['docs','Documentos'],['aportar','Aportar']];
+ if(D.perfil.edita&&D.perfil.edita!=='*')n.splice(1,0,['mia','Mi área']);
+ if(D.perfil.edita==='*')n.push(['admin','Gestión del portal']);
+ $('nav').innerHTML=n.map(function(x){var on=x[0]==='mia'?(V==='area'&&A===D.perfil.edita):x[0]===V||(V==='area'&&x[0]==='areas'&&A!==D.perfil.edita);return'<button data-ir="'+x[0]+'"'+(on?' aria-current="page"':'')+'>'+x[1]+'</button>'}).join('');
+ $('perfil').innerHTML='<b>'+h(D.perfil.nombre)+'</b>'+(D.perfil.edita==='*'?'Edita todas las áreas':D.perfil.edita?'Consulta todo y edita su área':'Solo consulta');
+}
+function kpis(){
+ var l=els(),p=l.length-rev(l);
+ return'<div class="kp">'+kpi(D.areas.length,'áreas incorporadas')+kpi(els('','Función').length,'funciones identificadas')+kpi(els('','Tarea').length,'tareas registradas')+kpi(p,'funciones y tareas por revisar')+kpi(regs('','Propuesta').length,'propuestas recibidas')+kpi(regs('','Posible duplicidad').length,'posibles duplicidades')+kpi(regs('','Coordinación').length,'necesidades de coordinación')+kpi(regs('','Decisión pendiente').filter(function(r){return r.estado!=='Resuelta'}).length,'cuestiones por decidir')+'</div>';
+}
+function tarjetas(){return'<div class="g">'+D.areas.map(function(a){var l=els(a.id);return'<button class="t" data-area="'+a.id+'"><h3>'+h(a.nombre)+'</h3><span class="s">'+h(a.responsable||'Responsable pendiente de incorporar')+'</span><span>'+cu(a.id)+'</span><span class="es">'+et(sit(a))+(edita(a.id)&&D.perfil.edita!=='*'?'<span class="e ve">Puedes editar</span>':'')+'</span></button>'}).join('')+'</div>'}
+
+var P={
+inicio:function(){
+ var m=D.perfil.edita&&D.perfil.edita!=='*'?area(D.perfil.edita):null;
+ return'<section><h1>Organizarnos mejor, entre todos</h1><p style="margin-top:12px">Este portal reúne las funciones y tareas de la Secretaría Ejecutiva Regional para que cada responsable revise las suyas, conozca las de los demás y proponga mejoras. No evalúa a las personas.</p>'+(m?'<button class="b" data-ir="mia">Revisar '+h(m.nombre)+'</button> ':'')+'<button class="b o" style="margin-top:8px" data-ir="aportar">Enviar una aportación</button></section>'+
+ '<section><h2>Situación actual</h2>'+kpis()+'</section><section><h2>Vocalías y responsabilidades</h2>'+tarjetas()+'</section>'+
+ '<section><h2>Funciones de la SER como órgano colegiado</h2><div class="t"><ul style="margin:0 0 10px;padding-left:20px">'+D.organo.funciones.map(function(x){return'<li>'+h(x)+'</li>'}).join('')+'</ul><p class="s" style="margin:0">'+h(D.organo.fuente)+'</p></div></section>'},
+areas:function(){return'<section><h1>Vocalías y responsabilidades</h1><p style="margin-top:10px">Elige un área para ver sus funciones, tareas y propuestas.</p>'+tarjetas()+'</section>'},
+area:function(){
+ var a=area(A),ed=edita(A),l=els(A),f=els(A,'Función'),t=els(A,'Tarea');
+ var s='<section><button class="b o m vo" data-ir="areas">Todas las áreas</button><h1>'+h(a.nombre)+'</h1><p style="margin:8px 0">'+h(a.responsable||'Responsable pendiente de incorporar')+'</p><p class="es">'+et(sit(a))+'<span class="s">'+rev(l)+' de '+l.length+' revisadas</span></p>'+(a.nota?'<div class="aviso">'+br(a.nota)+'</div>':'')+(ed?'<div class="aviso">Abre cada función o tarea y elige si conviene mantenerla, modificarla, completarla o reorganizarla. Tus cambios son propuestas.</div>':'<p class="s">Tu enlace permite consultar esta área, sin modificarla.</p>')+'</section>';
+ s+='<section><h2>Funciones</h2>'+(f.map(ficha).join('')||'<p>Pendiente de incorporar.</p>')+(ed?nuevo('Función'):'')+'</section>';
+ s+='<section><h2>Tareas y actuaciones</h2>'+(t.length?'<p class="s">Las tareas del Manual las ejecuta la Oficina Técnica y esta área las sigue.</p>':'')+(t.map(ficha).join('')||'<p>Pendiente de incorporar.</p>')+(ed?nuevo('Tarea'):'')+'</section>';
+ s+='<section><h2>Propuestas, dificultades y coordinación</h2><div class="t">'+(D.listas.tipos.map(function(tp){return regs(A,tp).map(function(r){return registro(r)}).join('')}).join('')||'<p>Sin registros todavía.</p>')+'</div>'+(ed?formReg():'')+'</section>';
+ var otras=D.registros.filter(function(r){return vivo(r)&&r.area!==A&&(','+r.relacionadas+',').indexOf(','+A+',')>=0});
+ if(otras.length)s+='<section><h2>Otras áreas cuentan con esta</h2><div class="t">'+otras.map(function(r){return registro(r,1)}).join('')+'</div></section>';
+ s+='<section><h2>Observaciones</h2>'+(ed?'<form class="t" data-f="area" data-id="'+A+'" data-v="'+a.version+'">'+(D.perfil.edita==='*'?'<label>Responsable<input name="responsable" value="'+h(a.responsable)+'"></label>':'')+'<label>Observaciones generales<textarea name="observaciones">'+h(a.observaciones)+'</textarea></label><label><input type="checkbox" name="terminada"'+(a.terminada==='Sí'?' checked':'')+'>He terminado mi revisión</label><button class="b">Guardar observaciones</button></form>':'<div class="t">'+(br(a.observaciones)||'Sin observaciones todavía.')+'</div>')+'</section>';
+ return s},
+cuadro:function(){
+ var c={};D.listas.decisiones.forEach(function(x){c[x]=0});D.elementos.forEach(function(e){c[e.decision]=(c[e.decision]||0)+1});
+ var s='<section><h1>Cuadro de mando</h1><p style="margin-top:10px">Estado de la revisión organizativa. No mide el cumplimiento de las tareas: no hay datos de ejecución documentados.</p>'+kpis()+'</section>';
+ s+='<section><h2>Resultado de la revisión</h2><div class="kp x">'+Object.keys(c).filter(function(x){return c[x]||x==='Por revisar'||x==='Mantener'||x==='Modificar'}).map(function(x){return kpi(c[x],x.toLowerCase())}).join('')+'</div></section>';
+ s+='<section><h2>Por áreas</h2><div class="ta"><table><thead><tr><th>Área</th><th>Funciones</th><th>Tareas</th><th>Revisadas</th><th>Propuestas</th><th>Dificultades</th></tr></thead><tbody>'+D.areas.map(function(a){var l=els(a.id);return'<tr><td><button data-area="'+a.id+'">'+h(a.nombre)+'</button></td><td>'+els(a.id,'Función').length+'</td><td>'+els(a.id,'Tarea').length+'</td><td>'+rev(l)+'/'+l.length+'</td><td>'+regs(a.id,'Propuesta').length+'</td><td>'+regs(a.id,'Dificultad').length+'</td></tr>'}).join('')+'</tbody></table></div></section>';
+ filtro=filtro||'Decisión pendiente';
+ s+='<section><h2>Registros de todas las áreas</h2><label style="max-width:340px">Mostrar<select id="fil">'+op(D.listas.tipos,filtro)+'</select></label><div class="t">'+(regs('',filtro).map(function(r){return registro(r,1)}).join('')||'<p>Sin registros.</p>')+'</div></section>';
+ return s},
+docs:function(){
+ var g={};D.documentos.forEach(function(d){(g[d.grupo]=g[d.grupo]||[]).push(d)});
+ return'<section><h1>Documentos de referencia</h1><p style="margin-top:10px">Los originales están en Google Drive. Si uno pide permiso, solicítalo a la administración del portal.</p></section>'+Object.keys(g).map(function(k){return'<section><h2>'+h({Institucional:'Institucionales',Acuerdos:'Acuerdos y actas',Trabajo:'Documentos de trabajo'}[k]||k)+'</h2><div class="g">'+g[k].map(function(d){return'<div class="t"><h3><a href="'+h(d.url)+'" target="_blank" rel="noopener">'+h(d.titulo)+'</a></h3><p style="margin:8px 0">'+h(d.nota)+'</p><span class="e">'+h(d.acceso)+'</span></div>'}).join('')+'</div></section>'}).join('')},
+aportar:function(){
+ return'<section><h1>Aportaciones y valoración</h1><p style="margin-top:10px">Cuéntanos qué te parece el piloto. Lo que envíes se guarda y solo lo lee la administración del portal. Aportaciones recibidas hasta ahora: '+D.totalAportaciones+'.</p><form class="t" data-f="aportacion"><div class="f"><label>Tu nombre<input name="nombre" autocomplete="name"></label><label>Tipo<select name="tipo">'+op(D.listas.tiposAp)+'</select></label><label>Área relacionada<select name="area"><option value="">Todo el portal</option>'+D.areas.map(function(a){return'<option value="'+a.id+'">'+h(a.nombre)+'</option>'}).join('')+'</select></label><label>Utilidad de la herramienta<select name="valoracion"><option value="">Sin valorar</option><option value="5">5 · Muy útil</option><option value="4">4 · Útil</option><option value="3">3 · Algo útil</option><option value="2">2 · Poco útil</option><option value="1">1 · Nada útil</option></select></label></div><label>Tu aportación<textarea name="texto" style="min-height:140px"></textarea></label><button class="b">Enviar aportación</button></form></section>'},
+admin:function(){
+ if(!EN)api('enlaces',{},function(r){EN=enlaces(r);if(V==='admin')pinta()});
+ return'<section><h1>Gestión del portal</h1><p style="margin-top:10px">Cada enlace funciona como una llave: quien lo tenga entra con ese perfil. Si uno se reenvía por error, renuévalo y el anterior dejará de funcionar.</p><h2 style="margin:18px 0 12px">Enlaces</h2>'+(EN?EN.map(function(x,i){return'<div class="t" style="margin-bottom:9px"><b>'+h(x.nombre)+'</b><input readonly aria-label="Enlace de '+h(x.nombre)+'" value="'+h(x.url)+'" style="margin:8px 0"><span class="es"><button class="b m" data-copia="'+i+'">Copiar</button><a class="b o m" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Portal SER · '+x.nombre+'\n'+x.url)+'">WhatsApp</a>'+(x.id==='admin'||x.id==='general'?'':'<button class="b o m" data-renueva="'+x.id+'">Renovar</button>')+'</span></div>'}).join(''):'<p>Cargando enlaces…</p>')+'</section><section><h2>Aportaciones recibidas</h2><div class="t">'+(D.aportaciones.slice().reverse().map(function(a){return'<div class="r"><span class="es">'+et(a.tipo)+(a.valoracion?'<span class="e">Utilidad '+h(a.valoracion)+'/5</span>':'')+'</span><p>'+(br(a.texto)||'Solo valoración')+'</p><span class="s">'+h([a.nombre,a.perfil,a.area&&area(a.area).nombre,a.fecha].filter(Boolean).join(' · '))+'</span></div>'}).join('')||'<p>Sin aportaciones todavía.</p>')+'</div></section>'}
+};
+function ficha(e){
+ var ed=edita(e.area),d=e.detalle.split('\n').filter(Boolean),pr=[['Ejecuta (propuesta)',e.ejecutaProp],['Supervisa (propuesta)',e.supervisaProp]].filter(function(x){return x[1]});
+ var s='<details class="t" data-d="'+h(e.id)+'"'+(abiertos[e.id]?' open':'')+'><summary><b>'+h(e.titulo)+'</b><span class="es"><span class="s">'+h(e.id)+'</span>'+et(e.naturaleza)+et(e.decision)+'</span></summary><div class="c">'+(d.length>1?'<ul>'+d.map(function(x){return'<li>'+h(x)+'</li>'}).join('')+'</ul>':d.length?'<p>'+h(d[0])+'</p>':'');
+ var q=[['Ejecuta',e.ejecuta],['Controla',e.control],['Sigue',e.seguimiento],['Horas al año',e.horas&&e.horas+' (estimación del Manual)'],['Fuente',e.fuente]].concat(ed?[]:pr).filter(function(x){return x[1]});
+ s+='<dl>'+q.map(function(x){return'<dt>'+x[0]+'</dt><dd>'+h(x[1])+'</dd>'}).join('')+'</dl>';
+ if(ed)s+='<form data-f="elemento" data-id="'+h(e.id)+'" data-v="'+e.version+'"><div class="f"><label>Decisión propuesta<select name="decision">'+op(D.listas.decisiones,e.decision)+'</select></label><label>Quién debería ejecutar<select name="ejecutaProp">'+op(EJ,e.ejecutaProp)+'</select></label><label>Quién debería supervisar<select name="supervisaProp">'+op(SU,e.supervisaProp)+'</select></label></div><label>Cambios, motivo o con quién coordinar<textarea name="comentario">'+h(e.comentario)+'</textarea></label><button class="b">Guardar revisión</button></form>';
+ else if(e.comentario)s+='<p><b>Comentario:</b> '+br(e.comentario)+'</p>';
+ return s+(e.actualizado?'<p class="s" style="margin:10px 0 0">Última modificación: '+h(e.actualizado)+', '+h(e.por)+'</p>':'')+'</div></details>'}
+function nuevo(c){var i='n'+c;return'<details class="t" data-d="'+i+'"'+(abiertos[i]?' open':'')+'><summary><b style="color:var(--azul)">Añadir una '+c.toLowerCase()+' que falta</b></summary><div class="c"><form data-f="nuevoElemento" data-id="'+A+c+'" data-c="'+c+'"><label>Título<input name="titulo" required maxlength="200"></label><label>Descripción<textarea name="detalle"></textarea></label><button class="b">Añadir '+c.toLowerCase()+'</button></form></div></details>'}
+function registro(r,conArea){
+ var rel=r.relacionadas?r.relacionadas.split(',').map(function(x){return area(x).nombre}).join(', '):'';
+ return'<div class="r"><span class="es">'+et(r.tipo)+'<span class="e">'+h(r.estado)+'</span></span><p>'+br(r.texto)+'</p><span class="s">'+(conArea?'<b>'+h(area(r.area).nombre)+'</b>. ':'')+(rel?'Con: '+h(rel)+'. ':'')+'Origen: '+h(r.origen)+(r.origen==='Portal SER'?', '+h(r.por)+', '+h(r.fecha):'')+'</span>'+(edita(r.area)&&!conArea?'<label class="s" style="max-width:260px;margin:8px 0 0">Estado<select data-reg="'+h(r.id)+'" data-v="'+r.version+'">'+op(D.listas.estados,r.estado)+'</select></label>':'')+'</div>'}
+function formReg(){return'<details class="t" style="margin-top:9px" data-d="nr"'+(abiertos.nr?' open':'')+'><summary><b style="color:var(--azul)">Añadir propuesta, dificultad o coordinación</b></summary><div class="c"><form data-f="nuevoRegistro" data-id="'+A+'r"><label>Tipo<select name="tipo">'+op(D.listas.tipos)+'</select></label><label>Texto<textarea name="texto" required></textarea></label><fieldset style="border:0;padding:0;margin:0 0 12px"><legend style="font-weight:500;font-size:16px;margin-bottom:6px">Áreas con las que coordinar</legend><div class="f">'+D.areas.filter(function(a){return a.id!==A}).map(function(a){return'<label style="font-weight:400;margin-bottom:8px"><input type="checkbox" name="rel" value="'+a.id+'">'+h(a.nombre)+'</label>'}).join('')+'</div></fieldset><button class="b">Añadir registro</button></form></div></details>'}
+
+function clv(f){return f.dataset.f+(f.dataset.id||'')}
+function pinta(){
+ nav();$('v').innerHTML=P[V]();
+ document.querySelectorAll('form[data-f]').forEach(function(f){var b=borr[clv(f)];if(!b)return;[].forEach.call(f.elements,function(c){if(!c.name)return;var n=c.name+(c.name==='rel'?c.value:'');if(n in b){if(c.type==='checkbox')c.checked=b[n];else c.value=b[n]}})})
+}
+document.addEventListener('input',function(e){var f=e.target.form;if(!f||!f.dataset.f||!e.target.name)return;var b=borr[clv(f)]=borr[clv(f)]||{};b[e.target.name+(e.target.name==='rel'?e.target.value:'')]=e.target.type==='checkbox'?e.target.checked:e.target.value});
+document.addEventListener('toggle',function(e){var i=e.target.dataset&&e.target.dataset.d;if(i)abiertos[i]=e.target.open},true);
+document.addEventListener('submit',function(e){
+ var f=e.target;e.preventDefault();var t=f.dataset.f,d={id:f.dataset.id,version:f.dataset.v};
+ [].forEach.call(f.elements,function(c){if(c.name&&c.name!=='rel')d[c.name]=c.type==='checkbox'?c.checked:c.value});
+ if(t==='nuevoElemento'){d.area=A;d.clase=f.dataset.c}
+ if(t==='nuevoRegistro'){d.area=A;d.relacionadas=[].filter.call(f.elements,function(c){return c.name==='rel'&&c.checked}).map(function(c){return c.value})}
+ var b=f.querySelector('button'),tx=b.textContent;b.disabled=true;b.textContent='Guardando…';
+ api(t,d,function(r){D=r;delete borr[clv(f)];if(t==='nuevoElemento')abiertos['n'+d.clase]=false;if(t==='nuevoRegistro')abiertos.nr=false;pinta();avisar(t==='aportacion'?'Aportación guardada. Gracias.':'Cambios guardados.')},function(mal){if(mal){b.disabled=false;b.textContent=tx}});
+});
+document.addEventListener('change',function(e){
+ if(e.target.id==='fil'){filtro=e.target.value;pinta();$('fil').focus()}
+ var r=e.target.dataset.reg;if(r){e.target.disabled=true;api('registro',{id:r,version:e.target.dataset.v,estado:e.target.value},function(x){D=x;pinta();avisar('Estado actualizado.')},function(m){if(m)pinta()})}
+});
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+ if(d.ir)d.ir==='mia'?ir('area',D.perfil.edita):ir(d.ir);
+ else if(d.area)ir('area',d.area);
+ else if(d.copia){var i=b.closest('.t').querySelector('input');i.select();i.setSelectionRange(0,999);var ok=document.execCommand('copy');avisar(ok?'Enlace copiado.':'Mantén pulsado el enlace para copiarlo.')}
+ else if(d.renueva){if(d.seguro){b.disabled=true;api('renovar',{perfil:d.renueva},function(r){EN=enlaces(r);pinta();avisar('Enlace renovado. El anterior ya no funciona.')})}else{d.seguro=1;b.textContent='Confirmar renovación'}}
+});
+if(!K){$('nav').parentNode.style.display='none';$('v').innerHTML='<section><h1>Portal de la Secretaría Ejecutiva Regional</h1><p style="margin-top:12px">Piloto para revisar, entre todos, las funciones, las tareas y la coordinación de la SER.</p><div class="t"><h3>Entra con tu enlace personal</h3><p style="margin:8px 0 0">Cada responsable recibe el suyo por WhatsApp. Si no lo encuentras, pídelo a la administración del portal.</p></div></section>'}
+else api('cargar',{},function(r){D=r;pinta()},function(m){if(m){$('nav').parentNode.style.display='none';$('v').innerHTML='<section><h1>No hemos podido abrir el portal</h1><p style="margin-top:12px">Vuelve a abrir tu enlace. Si sigue fallando, puede que se haya renovado: pide el nuevo a la administración del portal.</p></section>'}});
+addEventListener('hashchange',function(){location.reload()});
+</script></body></html>
