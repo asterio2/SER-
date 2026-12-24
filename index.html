@@ -206,8 +206,8 @@ function enviada(i){if(HE.indexOf(i)<0)HE.push(i);try{localStorage.setItem('ser'
 function opi(i){return HE.indexOf(i)>=0?'<span class="es">'+et2('Opinión enviada','ve')+'<button class="b o m" data-sug="'+h(i)+'">Añadir algo</button></span>':'<button class="b o m" data-sug="'+h(i)+'">Dar mi opinión</button>'}
 function ti0(a){return a&&a!=='*'?els(a,'Tarea'):[]}
 // Plazo de la revisión (AAAA-MM-DD). Vacío: no se muestra.
-var PLAZO='';
-function pla(){if(!PLAZO)return'';var f=new Date(PLAZO+'T12:00:00'),h0=new Date();h0.setHours(12,0,0,0);var n=Math.round((f-h0)/864e5),t=f.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});return'<div class="pla"><b>'+(n<0?'El plazo terminó el '+t+'.':n===0?'El plazo termina hoy.':'Tienes hasta el '+t+'.')+'</b> '+(n>1?'Quedan '+n+' días. ':n===1?'Queda 1 día. ':'')+'<span class="s" style="display:block;margin-top:4px">Con lo que digáis prepararemos el siguiente paso: el reparto definitivo de tareas y su seguimiento.</span></div>'}
+var PLAZO='2027-01-13';
+function pla(){if(!PLAZO)return'';var f=new Date(PLAZO+'T12:00:00'),h0=new Date();h0.setHours(12,0,0,0);var n=Math.round((f-h0)/864e5),t=f.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});return'<div class="pla"><b>'+(n<0?'El plazo terminó el '+t+'.':n===0?'El plazo termina hoy.':'Tienes hasta el '+t+'.')+'</b> '+(n>1?'Quedan '+n+' días. ':n===1?'Queda 1 día. ':'')+'<span class="s" style="display:block;margin-top:4px">Con lo que digáis prepararemos la reunión del 22 de enero y, después, el reparto definitivo de tareas y su seguimiento.</span></div>'}
 function pas(l){return'<ol class="pas">'+l.map(function(x){return'<li><span><b>'+x[0]+'</b> '+x[1]+'</span></li>'}).join('')+'</ol>'}
 function turno(){
  if(D.perfil.edita==='*')return'';
