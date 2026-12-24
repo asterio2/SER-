@@ -94,7 +94,7 @@ function api(acc,d,ok,fin,n){
   // Solo se repiten las lecturas: repetir un guardado podría duplicarlo.
   if(lee&&n<3){setTimeout(function(){api(acc,d,ok,fin,n+1)},1200*(n+1));return}
   avisar(lee?'No hay conexión con el portal.':'No sabemos si se ha guardado. Actualiza la página y compruébalo antes de repetirlo.',1);if(fin)fin(2)})}
-function enlaces(r){var b=location.href.split('#')[0];return r.map(function(x){x.url=b+(x.url.indexOf('?k=')<0?'':'#k='+x.url.split('?k=')[1]);return x})}
+function enlaces(r){var b=location.origin+location.pathname;return r.map(function(x){x.url=b+(x.url.indexOf('?k=')<0?'':'#k='+x.url.split('?k=')[1]);return x})}
 function area(id){return D.areas.filter(function(a){return a.id===id})[0]||{nombre:id}}
 function edita(id){return D.perfil.edita==='*'||(D.perfil.edita&&D.perfil.edita===id)}
 function els(a,c){return D.elementos.filter(function(e){return(!a||e.area===a)&&(!c||e.clase===c)})}
