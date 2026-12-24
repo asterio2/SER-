@@ -16,9 +16,10 @@ a{color:var(--azul)}
 b,strong{font-weight:700}
 header{background:var(--azul);color:#fff}
 header .w{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
-.marca{flex:1;min-width:200px;border-left:5px solid var(--sol);padding-left:12px}
+.logo{height:58px;width:auto;flex:none}
+.marca{flex:1;min-width:190px;border-left:4px solid var(--sol);padding-left:13px}
 .marca b{font-weight:800;font-size:22px;line-height:1.1;display:block}
-.marca span{font-size:15px}
+.marca span{font-size:15px;line-height:1.3;display:block;margin-top:3px}.marca i{font-style:normal;white-space:nowrap}
 .perfil{font-size:15px;text-align:right}
 .perfil b{display:block}
 nav{background:#fff;border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:5}
@@ -71,10 +72,10 @@ td button,.cr button{border:0;background:none;padding:0;font:inherit;color:var(-
 #msg:empty{display:none}#msg.mal{background:var(--mal)}
 .vo{margin-bottom:14px}
 .kp.x{display:flex;flex-wrap:wrap}.kp.x div{flex:1 0 130px}
-@media(max-width:560px){.kp{grid-template-columns:1fr 1fr}nav{position:static}nav .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 4px}nav button{padding:11px 2px;font-size:15px;white-space:normal}.perfil{text-align:left;padding-left:17px}.ta table{font-size:16px}th,td{padding:9px 8px}}
+@media(max-width:560px){.kp{grid-template-columns:1fr 1fr}nav{position:static}nav .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 4px}nav button{padding:11px 2px;font-size:15px;white-space:normal}.perfil{text-align:left;padding-left:92px;flex-basis:100%}header .w{row-gap:6px}.ta table{font-size:16px}th,td{padding:9px 8px}}
 </style></head><body>
 <div class="piloto"><div class="w">Piloto pendiente de validación institucional. Las propuestas no son acuerdos.</div></div>
-<header><div class="w"><div class="marca"><b>Portal SER</b><span>Salesianos Cooperadores · Región Ibérica</span></div><div class="perfil" id="perfil"></div></div></header>
+<header><div class="w"><img class="logo" src="logo.png" width="62" height="58" alt="Salesianos Cooperadores"><div class="marca"><b>Portal SER</b><span>Salesianos Cooperadores <i>· Región Ibérica</i></span></div><div class="perfil" id="perfil"></div></div></header>
 <nav aria-label="Secciones"><div class="w" id="nav"></div></nav>
 <main class="w" id="v" tabindex="-1"><p>Cargando el portal…</p></main>
 <div id="msg" role="status"></div>
