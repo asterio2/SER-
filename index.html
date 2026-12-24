@@ -60,8 +60,9 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:17px}
 th,td{padding:10px 12px;border-bottom:1px solid var(--linea);text-align:right;font-variant-numeric:lining-nums tabular-nums}
 th{font-size:15px;color:var(--gris);font-weight:500;vertical-align:bottom}
 th:first-child,td:first-child{text-align:left}
-td button{border:0;background:none;padding:0;font:inherit;color:var(--azul);text-decoration:underline;cursor:pointer;text-align:left}
+td button,.cr button{border:0;background:none;padding:0;font:inherit;color:var(--azul);text-decoration:underline;cursor:pointer;text-align:left}
 .ta{overflow-x:auto;border:1px solid var(--linea);border-radius:8px}
+.cr{list-style:none;padding:0;margin:8px 0 0}.cr li{padding:7px 0;border-top:1px solid var(--linea)}.cr li:first-child{border:0}.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 10px}.ms label{font-weight:400;margin-bottom:6px}
 .aviso{border-radius:6px;padding:11px 14px;background:var(--azulc);margin-bottom:14px}
 .r{border-top:1px solid var(--linea);padding:12px 0}.r:first-of-type{border-top:0}
 .r p{margin:5px 0 4px}
@@ -106,14 +107,19 @@ function op(l,s,z){return l.map(function(x){return'<option value="'+h(x)+'"'+(x=
 function et(t){var c={'Institucional':'az','Acuerdo':'ve','Encargo en acta':'am','Propuesta':'am','Dificultad':'ca','Coordinación':'az','Posible duplicidad':'am','Decisión pendiente':'ca','Pendiente de incorporar':'am','Pendiente de revisión':'am','Por revisar':'','Mantener':'ve','Resuelta':'ve'}[t];return'<span class="e '+(c===undefined?'az':c)+'">'+h(t)+'</span>'}
 function hn(s){return String(s||'').split('+').reduce(function(t,x){return t+(parseFloat(x.replace(',','.'))||0)},0)}
 function nu(n){var p=String(Math.round(n*10)/10).split('.');return p[0].replace(/\B(?=(\d{3})+$)/g,'.')+(p[1]?','+p[1]:'')}
+var PU=['','Jornada completa','Media jornada','Las dos'];
+function hv(e){return hn(e.horasEstimadas||e.horas)}
 function nueva(e){return e.clase==='Tarea'&&e.naturaleza==='Propuesta'}
 function ofi(e){return nueva(e)&&e.decision!=='Eliminar'&&(e.ejecutaProp==='Oficina Técnica'||e.ejecutaProp==='Compartida')}
 function carga(){
  if(!D.oficina)return'';
- var M=0,N=0,sin=0,fl=D.areas.map(function(a){var m=0,n=0;els(a.id,'Tarea').forEach(function(e){if(ofi(e)){n+=hn(e.horas);if(!e.horas)sin++}else if(!nueva(e))m+=hn(e.horas)});M+=m;N+=n;return{a:a,m:m,n:n}}).filter(function(x){return x.m||x.n}).sort(function(x,y){return y.m+y.n-x.m-x.n});
- var T=M+N,C=D.oficina.jornadas*D.oficina.horas,d=T-C;
- return'<section><h2>Carga estimada de la Oficina Técnica</h2><p>Horas al año que suman las tareas de cada área, comparadas con las disponibles. Son estimaciones, no horas trabajadas, y no miden a las personas.</p><div class="kp">'+kpi(nu(C),'horas disponibles')+kpi(nu(M),'horas en tareas del Manual')+kpi(nu(N),'horas en tareas propuestas')+kpi(nu(Math.abs(d)),d>0?'horas por encima de lo disponible':'horas libres')+'</div>'+
- '<div class="ta" style="margin:14px 0"><table><thead><tr><th>Área</th><th>Manual</th><th>Nuevas</th><th>Total</th></tr></thead><tbody>'+fl.map(function(x){return'<tr><td><button data-area="'+x.a.id+'">'+h(x.a.nombre)+'</button></td><td>'+nu(x.m)+'</td><td>'+nu(x.n)+'</td><td>'+nu(x.m+x.n)+'</td></tr>'}).join('')+'<tr><td><b>Total</b></td><td><b>'+nu(M)+'</b></td><td><b>'+nu(N)+'</b></td><td><b>'+nu(T)+'</b></td></tr></tbody></table></div>'+
+ var M=0,N=0,R=0,sin=0,est=0,tm=0,pu={};PU.forEach(function(x){pu[x]=0});
+ var fl=D.areas.map(function(a){var m=0,n=0,r=0;els(a.id,'Tarea').forEach(function(e){if(ofi(e)){n+=hn(e.horas);pu[e.puesto||'']+=hn(e.horas);if(!e.horas)sin++}else if(!nueva(e)){m+=hn(e.horas);r+=hv(e);tm++;if(e.horasEstimadas)est++;pu[e.puesto||'']+=hv(e)}});M+=m;N+=n;R+=r+n;return{a:a,m:m,n:n,r:r+n}}).filter(function(x){return x.m||x.r}).sort(function(x,y){return y.r-x.r});
+ var J=D.oficina.horas,C=D.oficina.jornadas*J,d=R-C;
+ return'<section><h2>Carga estimada de la Oficina Técnica</h2><p>Horas al año que suman las tareas de cada área, comparadas con las disponibles. Son estimaciones, no horas trabajadas, y no miden a las personas.</p><div class="kp">'+kpi(nu(C),'horas disponibles')+kpi(nu(M),'horas según el Manual')+kpi(nu(R),'horas según la estimación actual')+kpi(nu(Math.abs(d)),d>0?'horas por encima de lo disponible':'horas libres')+'</div>'+
+ '<p style="margin-top:12px">'+est+' de '+tm+' tareas del Manual tienen ya la estimación de su vocalía. En las demás se usan las horas del Manual.</p>'+
+ '<div class="ta" style="margin:14px 0"><table><thead><tr><th>Área</th><th>Manual</th><th>Nuevas</th><th>Ahora</th></tr></thead><tbody>'+fl.map(function(x){return'<tr><td><button data-area="'+x.a.id+'">'+h(x.a.nombre)+'</button></td><td>'+nu(x.m)+'</td><td>'+nu(x.n)+'</td><td>'+nu(x.r)+'</td></tr>'}).join('')+'<tr><td><b>Total</b></td><td><b>'+nu(M)+'</b></td><td><b>'+nu(N)+'</b></td><td><b>'+nu(R)+'</b></td></tr></tbody></table></div>'+
+ '<div class="ta" style="margin:14px 0"><table><thead><tr><th>Puesto</th><th>Disponibles</th><th>Estimación</th></tr></thead><tbody>'+[['Jornada completa',J],['Media jornada',J/2],['Las dos',0],['',0]].map(function(x){return'<tr><td>'+(x[0]==='Las dos'?'Compartidas entre las dos':x[0]||'Sin puesto indicado')+'</td><td>'+(x[1]?nu(x[1]):'')+'</td><td>'+nu(pu[x[0]])+'</td></tr>'}).join('')+'</tbody></table></div>'+
  (sin?'<div class="aviso">'+(sin===1?'Hay 1 tarea propuesta para la Oficina sin horas estimadas. No está sumada.':'Hay '+sin+' tareas propuestas para la Oficina sin horas estimadas. No están sumadas.')+'</div>':'')+
  '<p class="s">Disponibles: '+h(D.oficina.fuente)+'. El Manual es de 2023 y no precisa que sus horas sean anuales: se interpretan así. Las áreas que no aparecen no tienen horas registradas. Proponer una tarea no la asigna: el Equipo de Gestión programa y prioriza el trabajo de la Oficina.</p></section>'}
 function sit(a){return a.terminada==='Sí'?'Revisión terminada':a.situacion}
@@ -121,7 +127,7 @@ function ir(v,a){V=v;A=a||'';pinta();window.scrollTo(0,0);$('v').focus({preventS
 function kpi(n,t){return'<div><b>'+n+'</b><span>'+t+'</span></div>'}
 
 function nav(){
- var n=[['inicio','Inicio'],['areas','Vocalías'],['cuadro','Cuadro de mando'],['docs','Documentos'],['aportar','Aportar']];
+ var n=[['inicio','Inicio'],['areas','Vocalías'],['cuadro','Cuadro de mando'],['crono','Cronograma'],['docs','Documentos'],['aportar','Aportar']];
  if(D.perfil.edita&&D.perfil.edita!=='*')n.splice(1,0,['mia','Mi área']);
  if(D.perfil.edita==='*')n.push(['admin','Gestión del portal']);
  $('nav').innerHTML=n.map(function(x){var on=x[0]==='mia'?(V==='area'&&A===D.perfil.edita):x[0]===V||(V==='area'&&x[0]==='areas'&&A!==D.perfil.edita);return'<button data-ir="'+x[0]+'"'+(on?' aria-current="page"':'')+'>'+x[1]+'</button>'}).join('');
@@ -159,6 +165,14 @@ cuadro:function(){
  filtro=filtro||'Decisión pendiente';
  s+='<section><h2>Registros de todas las áreas</h2><label style="max-width:340px">Mostrar<select id="fil">'+op(D.listas.tipos,filtro)+'</select></label><div class="t">'+(regs('',filtro).map(function(r){return registro(r,1)}).join('')||'<p>Sin registros.</p>')+'</div></section>';
  return s},
+crono:function(){
+ var l=D.elementos.filter(function(e){return e.ritmo||e.clase==='Tarea'}),ok=l.filter(function(e){return e.calendarioOk==='Sí'}).length,de=function(r){return l.filter(function(e){return e.ritmo===r})},an=l.filter(function(e){return e.ritmo==='Anual'||e.ritmo==='Trimestral'});
+ var fi=l.filter(function(e){return e.fechaFija==='Sí'}),li=function(x,n){return x.length?'<ul class="cr">'+x.map(function(e){return'<li><button data-area="'+e.area+'">'+h(e.titulo)+'</button> <span class="s">'+h(area(e.area).nombre)+'</span>'+(e.fechaFija==='Sí'&&!n?' <span class="e ca">Fecha fija</span>':'')+(e.calendarioOk==='Sí'?' <span class="e ve">Correcto</span>':'')+(n&&e.notaCalendario?'<div class="s">'+h(e.notaCalendario)+'</div>':'')+'</li>'}).join('')+'</ul>':'<p class="s">Nada previsto.</p>'};
+ return'<section><h1>Cronograma anual</h1><div class="aviso" style="background:var(--ambarc);margin-top:14px"><b>Primer borrador, sin validar.</b> Los ritmos y los meses son una propuesta para empezar. Cada vocalía tiene que revisarlos y confirmarlos o cambiarlos en su ficha.</div><p>'+ok+' de '+l.length+' tareas confirmadas por su vocalía.</p></section>'+
+ '<section><h2>Con fecha obligatoria</h2><div class="t">'+li(fi,1)+'</div></section>'+
+ '<section><h2>Mes a mes</h2><p class="s">Tareas anuales y trimestrales. Las semanales y mensuales van aparte.</p><div class="g">'+MES.map(function(m,i){return'<div class="t"><h3>'+m+'</h3>'+li(an.filter(function(e){return(', '+e.meses+',').indexOf(', '+(i+1)+',')>=0}))+'</div>'}).join('')+'</div></section>'+
+ '<section><h2>Durante todo el año</h2><div class="g">'+['Semanal','Mensual','Cuando surja'].map(function(r){return'<div class="t"><h3>'+r+'</h3>'+li(de(r))+'</div>'}).join('')+'</div></section>'+
+ '<section><h2>Por decidir</h2><div class="t">'+li(l.filter(function(e){return!e.ritmo||e.ritmo==='Por definir'||((e.ritmo==='Anual'||e.ritmo==='Trimestral')&&!e.meses)}),1)+'</div></section>'},
 docs:function(){
  var g={};D.documentos.forEach(function(d){(g[d.grupo]=g[d.grupo]||[]).push(d)});
  return'<section><h1>Documentos de referencia</h1><p style="margin-top:10px">Los originales están en Google Drive. Si uno pide permiso, solicítalo a la administración del portal.</p></section>'+Object.keys(g).map(function(k){return'<section><h2>'+h({Institucional:'Institucionales',Acuerdos:'Acuerdos y actas',Trabajo:'Documentos de trabajo'}[k]||k)+'</h2><div class="g">'+g[k].map(function(d){return'<div class="t"><h3><a href="'+h(d.url)+'" target="_blank" rel="noopener">'+h(d.titulo)+'</a></h3><p style="margin:8px 0">'+h(d.nota)+'</p><span class="e">'+h(d.acceso)+'</span></div>'}).join('')+'</div></section>'}).join('')},
@@ -168,6 +182,14 @@ admin:function(){
  if(!EN)api('enlaces',{},function(r){EN=enlaces(r);if(V==='admin')pinta()});
  return'<section><h1>Gestión del portal</h1><p style="margin-top:10px">Cada enlace funciona como una llave: quien lo tenga entra con ese perfil. Si uno se reenvía por error, renuévalo y el anterior dejará de funcionar.</p><h2 style="margin:18px 0 12px">Enlaces</h2>'+(EN?EN.map(function(x,i){return'<div class="t" style="margin-bottom:9px"><b>'+h(x.nombre)+'</b><input readonly aria-label="Enlace de '+h(x.nombre)+'" value="'+h(x.url)+'" style="margin:8px 0"><span class="es"><button class="b m" data-copia="'+i+'">Copiar</button><a class="b o m" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Portal SER · '+x.nombre+'\n'+x.url)+'">WhatsApp</a>'+(x.id==='admin'||x.id==='general'?'':'<button class="b o m" data-renueva="'+x.id+'">Renovar</button>')+'</span></div>'}).join(''):'<p>Cargando enlaces…</p>')+'</section><section><h2>Aportaciones recibidas</h2><div class="t">'+(D.aportaciones.slice().reverse().map(function(a){return'<div class="r"><span class="es">'+et(a.tipo)+(a.valoracion?'<span class="e">Utilidad '+h(a.valoracion)+'/5</span>':'')+'</span><p>'+(br(a.texto)||'Solo valoración')+'</p><span class="s">'+h([a.nombre,a.perfil,a.area&&area(a.area).nombre,a.fecha].filter(Boolean).join(' · '))+'</span></div>'}).join('')||'<p>Sin aportaciones todavía.</p>')+'</div></section>'}
 };
+var MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+function mesesT(e){return e.meses?e.meses.split(', ').map(function(x){return MES[x-1].toLowerCase()}).join(', '):''}
+function cal(e,ed){
+ if(!e.ritmo&&e.clase!=='Tarea')return'';
+ var es=e.calendarioOk==='Sí'?et2('Correcto','ve'):et2('Borrador','am'),t='<h3 style="margin:18px 0 8px">Tiempos '+es+'</h3>';
+ if(!ed)return t+'<p>'+h([e.ritmo||'Ritmo por decidir',mesesT(e)].filter(Boolean).join(': ')+(e.puesto?'. Puesto: '+e.puesto.toLowerCase():'')+(e.horasEstimadas?'. Estimación de la vocalía: '+e.horasEstimadas+' horas al año':''))+(e.notaCalendario?'<br><span class="s">'+h(e.notaCalendario)+'</span>':'')+'</p>';
+ return t+'<form data-f="calendario" data-id="'+h(e.id)+'" data-v="'+e.version+'"><label>Cada cuánto se hace<select name="ritmo">'+op(['','Semanal','Mensual','Trimestral','Anual','Cuando surja','Por definir'],e.ritmo)+'</select></label><fieldset style="border:0;padding:0;margin:0 0 6px"><legend style="font-weight:500;font-size:16px;margin-bottom:6px">Meses, si es anual o trimestral</legend><div class="ms">'+MES.map(function(m,i){return'<label><input type="checkbox" name="m'+(i+1)+'"'+((', '+e.meses+',').indexOf(', '+(i+1)+',')>=0?' checked':'')+'>'+m+'</label>'}).join('')+'</div></fieldset><label><input type="checkbox" name="fechaFija"'+(e.fechaFija==='Sí'?' checked':'')+'>Tiene una fecha obligatoria</label><label>Fecha límite o aclaración<input name="notaCalendario" maxlength="400" value="'+h(e.notaCalendario)+'"></label>'+(nueva(e)||e.clase!=='Tarea'?'<input type="hidden" name="horasEstimadas" value="">':'<label>Horas al año que estimáis<input name="horasEstimadas" inputmode="decimal" placeholder="El Manual dice '+h(e.horas)+'" value="'+h(e.horasEstimadas)+'"><span class="s" style="font-weight:400">Una hora a la semana son unas 45 al año. Pregunta a la Oficina si no lo sabes.</span></label>')+'<label>Qué puesto de la Oficina la hace<select name="puesto">'+op(PU,e.puesto)+'</select></label><label><input type="checkbox" name="calendarioOk"'+(e.calendarioOk==='Sí'?' checked':'')+'>Es correcto para esta vocalía</label><button class="b">Guardar tiempos</button></form>'}
+function et2(t,c){return'<span class="e '+c+'">'+t+'</span>'}
 function ficha(e){
  var ed=edita(e.area),d=e.detalle.split('\n').filter(Boolean),pr=[['Ejecuta (propuesta)',e.ejecutaProp],['Supervisa (propuesta)',e.supervisaProp]].filter(function(x){return x[1]});
  var s='<details class="t" data-d="'+h(e.id)+'"'+(abiertos[e.id]?' open':'')+'><summary><b>'+h(e.titulo)+'</b><span class="es"><span class="s">'+h(e.id)+'</span>'+et(e.naturaleza)+et(e.decision)+'</span></summary><div class="c">'+(d.length>1?'<ul>'+d.map(function(x){return'<li>'+h(x)+'</li>'}).join('')+'</ul>':d.length?'<p>'+h(d[0])+'</p>':'');
@@ -175,6 +197,7 @@ function ficha(e){
  s+='<dl>'+q.map(function(x){return'<dt>'+x[0]+'</dt><dd>'+h(x[1])+'</dd>'}).join('')+'</dl>';
  if(ed)s+='<form data-f="elemento" data-id="'+h(e.id)+'" data-v="'+e.version+'"><div class="f"><label>Decisión propuesta<select name="decision">'+op(D.listas.decisiones,e.decision)+'</select></label><label>Quién debería ejecutar<select name="ejecutaProp">'+op(EJ,e.ejecutaProp)+'</select></label><label>Quién debería supervisar<select name="supervisaProp">'+op(SU,e.supervisaProp)+'</select></label>'+(nueva(e)?hor(e.horas):'')+'</div><label>Cambios, motivo o con quién coordinar<textarea name="comentario">'+h(e.comentario)+'</textarea></label><button class="b">Guardar revisión</button></form>';
  else if(e.comentario)s+='<p><b>Comentario:</b> '+br(e.comentario)+'</p>';
+ s+=cal(e,ed);
  return s+(e.actualizado?'<p class="s" style="margin:10px 0 0">Última modificación: '+h(e.actualizado)+', '+h(e.por)+'</p>':'')+'</div></details>'}
 function hor(v){return'<label>Horas al año para la Oficina Técnica<input name="horas" inputmode="decimal" placeholder="Estimación, por ejemplo 40" value="'+h(v)+'"></label>'}
 function nuevo(c){var i='n'+c;return'<details class="t" data-d="'+i+'"'+(abiertos[i]?' open':'')+'><summary><b style="color:var(--azul)">Añadir una '+c.toLowerCase()+' que falta</b></summary><div class="c"><form data-f="nuevoElemento" data-id="'+A+c+'" data-c="'+c+'"><label>Título<input name="titulo" required maxlength="200"></label><label>Descripción<textarea name="detalle"></textarea></label>'+(c==='Tarea'?'<div class="f"><label>Quién debería ejecutarla<select name="ejecutaProp">'+op(EJ,'')+'</select></label>'+hor('')+'</div><p class="s">Es una propuesta. Decide el Equipo de Gestión.</p>':'')+'<button class="b">Añadir '+c.toLowerCase()+'</button></form></div></details>'}
