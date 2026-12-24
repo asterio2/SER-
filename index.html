@@ -140,7 +140,7 @@ function reparto(){
 function asu(){var l=D.elementos.filter(asume);return l.length?'<section><h2>No irían a la Secretaría Técnica</h2><p class="s">Las vocalías proponen asumirlas, pasarlas a otra responsabilidad o dejar de hacerlas. Sus horas no están sumadas.</p>'+l.map(pasos).join('')+'</section>':''}
 // Carga por meses: lo anual y trimestral se reparte entre sus meses; lo demás, según los días laborables.
 // Días de lunes a viernes de 2027 sin festivos (BOE 13-10-2026, con Jueves Santo). Agosto, vacaciones: supuesto por confirmar.
-var DL=[19,20,21,22,21,22,22,0,22,20,21,21],DT=211;
+var DL=[19,20,21,22,21,22,22,0,22,20,21,21],DT=DL.reduce(function(a,b){return a+b});
 function dm(e){var t=e.ritmo==='Anual'||e.ritmo==='Trimestral';return t?(e.meses?e.meses.split(', ').map(Number):null):0}
 function cmes(){
  if(!D.oficina)return'';
