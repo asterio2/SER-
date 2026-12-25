@@ -216,7 +216,7 @@ function turno(){
  var s='<section><h2>Qué te toca a ti</h2>',n=0,ca=function(t,x){n++;s+='<div class="t" style="margin-bottom:9px"><h3>'+n+'. '+t+'</h3>'+x+'</div>'};
  if(mi)ca('Revisar tu área','<p style="margin:8px 0">'+(!l.length?'Aún no tiene funciones ni tareas en la documentación. Añade las que hacéis.':pe.length?'Faltan '+pe.length+' de '+l.length+' funciones y tareas por revisar.'+(ti?' Si puedes, confirma también los tiempos de tus tareas.':''):'Todo revisado.'+(ti?' Si puedes, confirma también los tiempos de tus tareas.':''))+'</p><button class="b" data-ir="mia">Ir a mi área</button>');
  if(mi===AP)ca('Apoyo a la Secretaría Técnica','<p style="margin:8px 0">Elige, si quieres, en qué podrías ayudar. Está en tu área, al principio.</p><button class="b" data-ir="mia">Ver las opciones</button>');
- var bo=mi?els(mi,'Tarea').filter(function(e){return/^Boletín: /.test(e.titulo)&&e.decision!=='Eliminar'}):[];if(bo.length)ca('Recuerda: el Boletín, cada mes','<ul class="cr">'+bo.map(function(e){return'<li><button data-area="'+e.area+'">'+h(e.titulo.slice(9).charAt(0).toUpperCase()+e.titulo.slice(10))+'</button></li>'}).join('')+'</ul><p class="s">Día de entrega: pendiente de fijar por Información y Comunicación.</p>');
+ var bo=mi?els(mi,'Tarea').filter(function(e){return/^Boletín: /.test(e.titulo)&&e.decision!=='Eliminar'}):[];if(bo.length)ca('Recuerda: el Boletín, cada mes','<ul class="cr">'+bo.map(function(e){return'<li><button data-area="'+e.area+'">'+h(e.titulo.slice(9).charAt(0).toUpperCase()+e.titulo.slice(10))+'</button></li>'}).join('')+'</ul><p class="s">'+boE()+'</p>');
  var su=ti0(mi).filter(sv);if(su.length)ca('Lo que podría asumir tu vocalía','<p style="margin:8px 0">Son sugerencias. Pulsa cada una para confirmarla, cambiarla o decir que no.</p>'+svl(su));
  if(de.length)ca('Cuestiones por decidir que te afectan',de.map(function(r){return'<div class="r"><p>'+h(r.texto)+'</p>'+opi(r.id)+'</div>'}).join(''));
  ca('El reparto de la Secretaría Técnica','<p style="margin:8px 0">Las horas y el reparto son un borrador. Míralo y dinos qué no cuadra.</p><span class="es"><button class="b" data-ir="reparto">Ver el reparto</button><button class="b o" data-sug="">Hacer una sugerencia</button></span>');
@@ -338,6 +338,8 @@ function formReg(){return'<details class="t" style="margin-top:9px" data-d="nr"'
 function clv(f){return f.dataset.f+(f.dataset.id||'')}
 // El nombre corto que guarda el servidor se muestra siempre completo.
 function nomc(){if(!D||!D.perfil)return;var c='Formación',l=c+' y Espiritualidad';if(D.perfil.nombre===c)D.perfil.nombre=l;D.elementos.concat(D.registros||[]).forEach(function(e){if(e.por===c)e.por=l;if(e.fuente==='Añadida en el piloto por '+c)e.fuente+=' y Espiritualidad'});(D.aportaciones||[]).forEach(function(a){if(a.perfil===c)a.perfil=l});(EN||[]).forEach(function(x){if(x.nombre===c)x.nombre=l})}
+// Boletín: se entrega como muy tarde el día 10 del mes anterior.
+function boE(){var f=new Date(),m=f.getMonth()+(f.getDate()>10?1:0);return'Próxima entrega: 10 de '+MES[m%12].toLowerCase()+', para el Boletín de '+MES[(m+1)%12].toLowerCase()+'.'}
 function pinta(){nomc();
  nav();$('v').innerHTML=P[V]();
  document.querySelectorAll('form[data-f]').forEach(function(f){var b=borr[clv(f)];if(!b)return;[].forEach.call(f.elements,function(c){if(!c.name)return;var n=c.name+(c.name==='rel'?c.value:'');if(n in b){if(c.type==='checkbox')c.checked=b[n];else c.value=b[n]}})})
