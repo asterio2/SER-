@@ -340,7 +340,7 @@ function formReg(){return'<details class="t" style="margin-top:9px" data-d="nr"'
 
 // Programación del curso: un objetivo por línea. El seguimiento se guarda en el comentario, legible también en la hoja:
 // «1. [En marcha] cómo se hará», y al final «Otras acciones: …».
-var PE=['Sin empezar','En marcha','Hecho'],PC={'En marcha':'am','Hecho':'ve'};
+var PE=['Por indicar','Sin empezar','En marcha','Hecho'],PC={'En marcha':'am','Hecho':'ve'};
 function pobj(e){return e.detalle.split('\n').filter(Boolean)}
 function plee(e){var o={x:[],otras:''},t=e.comentario||'',k=t.indexOf('Otras acciones: ');if(k>=0){o.otras=t.slice(k+16);t=t.slice(0,k)}t.split('\n').forEach(function(l){var m=/^(\d+)\. \[([^\]]+)\] ?(.*)$/.exec(l);if(m&&PE.indexOf(m[2])>=0)o.x[m[1]-1]=[m[2],m[3]]});return o}
 function ptxt(e,d){return pobj(e).map(function(x,i){var q=d['pe'+i]||PE[0],c=(d['pc'+i]||'').replace(/\s+/g,' ').trim();return q===PE[0]&&!c?'':(i+1)+'. ['+q+']'+(c?' '+c:'')}).filter(Boolean).concat((d.otras||'').trim()?['Otras acciones: '+d.otras.trim()]:[]).join('\n')}
