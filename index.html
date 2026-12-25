@@ -175,7 +175,7 @@ function nav(){
  if(D.perfil.puesto)n=[['mis','Mis tareas'],['reparto','Reparto'],['crono','Cronograma'],['aportar','Aportar']];
  if(D.perfil.edita==='*')n.splice(5,0,['contraste','Contraste']);
  if(D.perfil.edita==='*')n.push(['admin','Gestión del portal']);
- $('nav').innerHTML=n.map(function(x){var on=x[0]==='mia'?(V==='area'&&A===D.perfil.edita):x[0]===V||(V==='area'&&x[0]==='areas'&&A!==D.perfil.edita);return'<button data-ir="'+x[0]+'"'+(on?' aria-current="page"':'')+'>'+x[1]+'</button>'}).join('');
+ $('nav').innerHTML=n.map(function(x){var on=x[0]==='mia'?((V==='area'||V==='programa')&&A===D.perfil.edita):x[0]===V||((V==='area'||V==='programa')&&x[0]==='areas'&&A!==D.perfil.edita);return'<button data-ir="'+x[0]+'"'+(on?' aria-current="page"':'')+'>'+x[1]+'</button>'}).join('');
  $('perfil').innerHTML='<b>'+h(D.perfil.nombre)+'</b>'+(D.perfil.edita==='*'?'Edita todas las áreas':D.perfil.edita?'Consulta todo y edita su área':D.perfil.puesto?D.perfil.puesto:'Solo consulta');
 }
 function kpis(){
@@ -227,14 +227,14 @@ inicio:function(){
  var mi=D.perfil.edita&&D.perfil.edita!=='*',vi=[['Mira la Secretaría Técnica','y dinos qué no cuadra.'],['Consulta el cronograma','general o solo el de una vocalía.']];
  return'<section><h1>Bienvenido al portal de la SER</h1><p style="margin-top:12px">Queremos ordenar entre todos qué hace cada vocalía y qué lleva la Secretaría Técnica. Es un borrador: nada está aprobado y tu opinión lo cambia. No evalúa a las personas.</p>'+pla()+'<h2 style="margin:20px 0 10px">Qué te pedimos</h2>'+
  pas((mi?[['Entra en tu área','y abre cada función o tarea.'],['Elige una decisión','(mantener, modificar, eliminar…) y pulsa «Guardar revisión». Con eso basta. Horas, meses y notas son voluntarios.']]:[]).concat(vi))+
- (mi?'<p>No hace falta terminarlo de una vez: lo que guardes se queda guardado.</p>':'')+(D.prog.length?'<p class="s"><b>Ahora, solo las funciones y las tareas.</b> La programación de cada vocalía será la segunda fase. Al final de '+(mi?'tu':'cada')+' área hay un adelanto y no hace falta rellenarlo.</p>':'')+
- '<div class="es ini">'+(mi?'<button class="b" data-ir="mia">Ir a mi área</button>':'')+'<button class="b'+(mi?' o':'')+'" data-ir="reparto">Secretaría Técnica</button><button class="b o" data-ir="crono">Cronograma</button></div></section>'+turno()+'<section>'+cri()+'</section>'+
+ (mi?'<p>No hace falta terminarlo de una vez: lo que guardes se queda guardado.</p>':'')+
+ '<div class="es ini">'+(mi?'<button class="b" data-ir="mia">Ir a mi área</button>':'')+'<button class="b'+(mi?' o':'')+'" data-ir="reparto">Secretaría Técnica</button><button class="b o" data-ir="crono">Cronograma</button></div>'+(mi?bprog(D.perfil.edita):'')+'</section>'+turno()+'<section>'+cri()+'</section>'+
  '<section><h2>Situación actual</h2>'+kpis()+'</section><section><h2>Vocalías y responsabilidades</h2>'+tarjetas()+'</section><section><h2>Secretaría Técnica</h2>'+tst()+'</section>'+
  '<section><h2>Funciones de la SER como órgano colegiado</h2><div class="t"><ul style="margin:0 0 10px;padding-left:20px">'+D.organo.funciones.map(function(x){return'<li>'+h(x)+'</li>'}).join('')+'</ul><p class="s" style="margin:0">'+h(D.organo.fuente)+'</p></div></section>'},
 areas:function(){return'<section><h1>Vocalías y responsabilidades</h1><p style="margin-top:10px">Elige un área para ver sus funciones, tareas y propuestas.</p>'+tarjetas()+'</section><section><h2>Secretaría Técnica</h2>'+tst()+'</section>'},
 area:function(){
  var a=area(A),ed=edita(A),l=els(A),f=els(A,'Función'),t=els(A,'Tarea');
- var s='<section><button class="b o m vo" data-ir="'+(D.perfil.puesto?'reparto">Volver al reparto':'areas">Todas las áreas')+'</button><h1>'+h(a.nombre)+'</h1><p style="margin:8px 0">'+h(a.responsable||'Responsable pendiente de incorporar')+'</p><p class="es">'+et(sit(a))+'<span class="s">'+rev(l)+' de '+l.length+' revisadas</span></p>'+(a.nota?'<div class="aviso">'+br(a.nota)+'</div>':'')+(ed?'<div class="aviso">Abre cada función o tarea y elige si conviene mantenerla, modificarla, completarla o reorganizarla. Tus cambios son propuestas.</div>':'<p class="s">Tu enlace permite consultar esta área, sin modificarla. Abre una ficha para dar tu opinión.</p>')+'</section>';
+ var s='<section><button class="b o m vo" data-ir="'+(D.perfil.puesto?'reparto">Volver al reparto':'areas">Todas las áreas')+'</button><h1>'+h(a.nombre)+'</h1><p style="margin:8px 0">'+h(a.responsable||'Responsable pendiente de incorporar')+'</p><p class="es">'+et(sit(a))+'<span class="s">'+rev(l)+' de '+l.length+' revisadas</span></p>'+(a.nota?'<div class="aviso">'+br(a.nota)+'</div>':'')+(ed?'<div class="aviso">Abre cada función o tarea y elige si conviene mantenerla, modificarla, completarla o reorganizarla. Tus cambios son propuestas.</div>':'<p class="s">Tu enlace permite consultar esta área, sin modificarla. Abre una ficha para dar tu opinión.</p>')+(D.perfil.puesto?'':bprog(A))+'</section>';
  if(ed&&A===AP)s+=apo();
  s+='<section><h2>Funciones</h2>'+(f.map(ficha).join('')||'<p>Pendiente de incorporar.</p>')+(ed?nuevo('Función'):'')+'</section>';
  var ho=t.filter(function(e){return nueva(e)?ofi(e):!asume(e)}).reduce(function(n,e){return n+he(e)},0);
@@ -244,7 +244,8 @@ area:function(){
  var otras=D.registros.filter(function(r){return vivo(r)&&r.area!==A&&(','+r.relacionadas+',').indexOf(','+A+',')>=0});
  if(otras.length)s+='<section><h2>Otras áreas cuentan con esta</h2><div class="t">'+otras.map(function(r){return registro(r,1)}).join('')+'</div></section>';
  s+='<section><h2>Observaciones</h2>'+(ed?'<form class="t" data-f="area" data-id="'+A+'" data-v="'+a.version+'">'+(D.perfil.edita==='*'?'<label>Responsable<input name="responsable" value="'+h(a.responsable)+'"></label>':'')+'<label>Observaciones generales<textarea name="observaciones">'+h(a.observaciones)+'</textarea></label><label><input type="checkbox" name="terminada"'+(a.terminada==='Sí'?' checked':'')+'>He terminado mi revisión</label><button class="b">Guardar observaciones</button></form>':'<div class="t">'+(br(a.observaciones)||'Sin observaciones todavía.')+'</div>')+'</section>';
- return s+prog(A)},
+ return s},
+programa:function(){return prog(A)||P.area()},
 cuadro:function(){
  var c={},T=D.elementos,av=function(l,x){var n=rev(l),q=l.length?Math.round(n/l.length*100):0;return'<div class="av"><span class="s">'+(!l.length?'Sin funciones ni tareas todavía':n?'<b>'+n+' de '+l.length+'</b> revisadas · '+q+' %':'<b>0 de '+l.length+'</b> · Sin empezar')+'</span><span class="bm" role="img" aria-label="'+q+' % revisado"><i style="width:'+q+'%"></i></span></div>'};
  T.forEach(function(x){if(x.decision&&x.decision!=='Por revisar')c[x.decision]=(c[x.decision]||0)+1});
@@ -348,9 +349,9 @@ function prog(a){var e=(D.prog||[]).filter(function(x){return x.area===a})[0];if
  var ed=edita(a),o=plee(e),l=pobj(e),n=function(q){return o.x.filter(function(x){return x&&x[0]===q}).length};
  var li=l.map(function(x,i){var y=o.x[i]||[PE[0],''],k='pg'+a+i,ca='<summary><span>'+h(x)+'</span><span class="es">'+et2(y[0],PC[y[0]]||'')+'</span></summary>';
   return ed?'<details class="t" data-d="'+k+'"'+(abiertos[k]?' open':'')+'>'+ca+'<div class="c">'+rel(e,i)+'<label>Cómo va<select name="pe'+i+'">'+op(PE,y[0])+'</select></label><label>Cómo lo vamos a hacer<textarea name="pc'+i+'" maxlength="170" style="min-height:90px">'+h(y[1])+'</textarea></label></div></details>':'<div class="t"><p>'+h(x)+'</p><span class="es">'+et2(y[0],PC[y[0]]||'')+'</span>'+rel(e,i)+(y[1]?'<p class="s">'+h(y[1])+'</p>':'')+'</div>'}).join('');
- var kk='pg'+a;
- return'<section data-s="prog"><h2>Adelanto de la segunda fase</h2><details class="t" data-d="'+kk+'"'+(abiertos[kk]?' open':'')+'><summary><span>'+(D.perfil.edita===a?'Mi programación':'Programación')+' del curso 2026-27</span><span class="es">'+et2('Ahora no hace falta rellenarla','')+'</span></summary><div class="c"><p>Son los objetivos de la vocalía en el Proyecto Regional, resumidos. Los lleva la vocalía, no la Secretaría Técnica, y no suman horas a la Oficina.</p><p>Algunos se relacionan con funciones o tareas de arriba. En ese caso se indica, para no contarlos dos veces.</p><p>En la segunda fase está previsto poder seguirlos, con un cuadro de mando y un informe del avance.</p>'+
- (ed?'<form data-f="programa" data-id="'+h(e.id)+'" data-v="'+h(e.version)+'">'+li+'<div class="t"><label>Otras acciones de vuestra programación<textarea name="otras" maxlength="300" style="min-height:90px">'+h(o.otras)+'</textarea></label><button class="b">Guardar programación</button></div></form>':li+(o.otras?'<div class="t"><b>Otras acciones</b><p>'+br(o.otras)+'</p></div>':''))+'</div></details></section>'}
+ return'<section data-s="prog"><button class="b o m vo" data-area="'+a+'">Volver a '+(D.perfil.edita===a?'mi área':'esta área')+'</button><h1>'+(D.perfil.edita===a?'Mi programación':'Programación')+' del curso 2026-27</h1><p style="margin:8px 0">'+h(area(a).nombre)+'</p><div class="aviso"><b>Es un adelanto de la segunda fase.</b> Ahora no hace falta rellenarla. Más adelante está previsto poder seguir estos objetivos, con un cuadro de mando y un informe del avance.</div><p>Son los objetivos de la vocalía en el Proyecto Regional, resumidos. Los lleva la vocalía, no la Secretaría Técnica, y no suman horas a la Oficina. Si alguno se relaciona con una función o tarea, se indica, para no contarlo dos veces.</p>'+
+ (ed?'<form data-f="programa" data-id="'+h(e.id)+'" data-v="'+h(e.version)+'">'+li+'<div class="t"><label>Otras acciones de vuestra programación<textarea name="otras" maxlength="300" style="min-height:90px">'+h(o.otras)+'</textarea></label><button class="b">Guardar programación</button></div></form>':li+(o.otras?'<div class="t"><b>Otras acciones</b><p>'+br(o.otras)+'</p></div>':''))+'</section>'}
+function bprog(a){return D.prog.some(function(x){return x.area===a})?'<div style="margin-top:14px"><button class="b o" data-prog="'+a+'">'+(D.perfil.edita===a?'Mi programación':'Programación')+' del curso</button><p class="s" style="margin:8px 0 0">Adelanto de la segunda fase. Ahora nos centramos en las funciones y las tareas: no hace falta rellenarla.</p></div>':''}
 function clv(f){return f.dataset.f+(f.dataset.id||'')}
 // El nombre corto que guarda el servidor se muestra siempre completo.
 function nomc(){if(!D||!D.perfil)return;if(!D.prog){D.prog=D.elementos.filter(function(e){return e.clase==='Programación'});D.elementos=D.elementos.filter(function(e){return e.clase!=='Programación'})}var c='Formación',l=c+' y Espiritualidad';if(D.perfil.nombre===c)D.perfil.nombre=l;D.elementos.concat(D.registros||[]).forEach(function(e){if(e.por===c)e.por=l;if(e.fuente==='Añadida en el piloto por '+c)e.fuente+=' y Espiritualidad'});(D.aportaciones||[]).forEach(function(a){if(a.perfil===c)a.perfil=l});(EN||[]).forEach(function(x){if(x.nombre===c)x.nombre=l})}
@@ -383,6 +384,7 @@ document.addEventListener('change',function(e){
 });
 document.addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+ if(d.prog)return ir('programa',d.prog);
  if(d.ir)d.ir==='mia'?ir('area',D.perfil.edita):ir(d.ir);
  else if('sug' in d){SG=d.sug;ir('sugerir')}
  else if(d.area)ir('area',d.area);
