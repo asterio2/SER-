@@ -70,7 +70,7 @@ td button,.cr button{border:0;background:none;padding:0;font:inherit;color:var(-
 .r p{margin:5px 0 4px}
 #msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:6px;max-width:92vw;width:max-content;z-index:9}
 #msg:empty{display:none}#msg.mal{background:var(--mal)}
-.vo{margin-bottom:14px}.coms{margin:16px 0 0}.coms h3{margin:0 0 8px}.com{background:var(--azulc);border-radius:6px;padding:11px 14px;margin-bottom:9px}.com p{margin:4px 0 8px;overflow-wrap:anywhere}.com form{margin-top:8px}.com.su{background:var(--ambarc)}.mas{margin-bottom:9px}.mas>summary{color:var(--azul);font-weight:500;cursor:pointer;padding:9px 0}.pv{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}details[open]>summary .pv{display:none}.idx{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0}.idx button{border:0;background:none;padding:6px 0;font:inherit;color:var(--azul);text-decoration:underline;cursor:pointer}section[id]{scroll-margin-top:70px}
+.vo{margin-bottom:14px}.coms{margin:16px 0 0}.coms h3{margin:0 0 8px}.com{background:var(--azulc);border-radius:6px;padding:11px 14px;margin-bottom:9px}.com p{margin:4px 0 8px;overflow-wrap:anywhere}.com form{margin-top:8px}.com.su{background:var(--ambarc)}.lg{display:flex;gap:6px;margin:0 0 6px;flex-wrap:wrap}.lg button{display:flex;align-items:center;gap:7px;border:1px solid #ffffff80;background:none;color:#fff;border-radius:6px;padding:7px 10px;font:inherit;font-size:15px;cursor:pointer}.lg button[aria-pressed=true]{background:#fff;color:var(--azul);font-weight:700}@media(min-width:561px){.lg{justify-content:flex-end}}.mas{margin-bottom:9px}.mas>summary{color:var(--azul);font-weight:500;cursor:pointer;padding:9px 0}.pv{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}details[open]>summary .pv{display:none}.idx{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0}.idx button{border:0;background:none;padding:6px 0;font:inherit;color:var(--azul);text-decoration:underline;cursor:pointer}section[id]{scroll-margin-top:70px}
 .nt{margin-top:14px}.mq h4{margin:14px 0 0;font-size:16px;color:var(--gris)}.mq .cr{margin-top:2px}.av{display:block;width:100%}.av b{color:var(--tinta)}.av .bm{margin:6px 0 2px}.gr h2{margin-bottom:8px}.gr .s{font-size:19px}.gr .bm{height:20px}
 .pla{border-left:5px solid var(--sol);background:#fff;border-radius:6px;padding:12px 14px;margin:14px 0}
 .ao{display:flex;gap:4px;font-weight:500;padding:12px 0;border-top:1px solid var(--linea);margin:0;cursor:pointer}.ao input{flex:none;margin-top:3px}
@@ -93,14 +93,14 @@ function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{
 function br(s){return h(s).replace(/\n/g,'<br>')}
 function avisar(t,mal){var m=$('msg');m.className=mal?'mal':'';m.textContent=t;clearTimeout(avisar.t);avisar.t=setTimeout(function(){m.textContent=''},mal?7000:3000)}
 function api(acc,d,ok,fin,n){
- var lee=acc==='cargar'||acc==='enlaces',c=new AbortController(),t=setTimeout(function(){c.abort()},lee?20000:45000);n=n||0;
+ var lee=acc==='cargar'||acc==='enlaces'||acc==='traducir',c=new AbortController(),t=setTimeout(function(){c.abort()},lee?20000:45000);n=n||0;
  // Sin credenciales: Google no mira qué cuentas hay abiertas en el móvil.
  fetch(API,{method:'POST',credentials:'omit',signal:c.signal,body:JSON.stringify({k:K,accion:acc,d:d})}).then(function(r){return r.json()}).then(function(r){
-  clearTimeout(t);if(!r.ok){avisar(r.error,1);if(fin)fin(1);return}ok(r.datos);if(fin)fin()
+  clearTimeout(t);if(!r.ok){if(acc!=='traducir')avisar(r.error,1);if(fin)fin(1);return}ok(r.datos);if(fin)fin()
  },function(){clearTimeout(t);
   // Solo se repiten las lecturas: repetir un guardado podría duplicarlo.
   if(lee&&n<3){setTimeout(function(){api(acc,d,ok,fin,n+1)},1200*(n+1));return}
-  avisar(lee?'No hay conexión con el portal.':'No sabemos si se ha guardado. Actualiza la página y compruébalo antes de repetirlo.',1);if(fin)fin(2)})}
+  if(acc!=='traducir')avisar(lee?'No hay conexión con el portal.':'No sabemos si se ha guardado. Actualiza la página y compruébalo antes de repetirlo.',1);if(fin)fin(2)})}
 function enlaces(r){var b=location.origin+location.pathname;return r.map(function(x){x.url=b+(x.url.indexOf('?k=')<0?'':'#k='+x.url.split('?k=')[1]);return x})}
 function area(id){return D.areas.filter(function(a){return a.id===id})[0]||{nombre:id}}
 function edita(id){return D.perfil.edita==='*'||(D.perfil.edita&&D.perfil.edita===id)}
@@ -179,7 +179,7 @@ function nav(){
  if(D.perfil.edita==='*')n.splice(5,0,['contraste','Contraste']);
  if(D.perfil.edita==='*')n.push(['admin','Gestión del portal']);
  $('nav').innerHTML=n.map(function(x){var on=x[0]==='mia'?((V==='area'||V==='programa'||V==='notas')&&A===D.perfil.edita):x[0]===V||((V==='area'||V==='programa'||V==='notas')&&x[0]==='areas'&&A!==D.perfil.edita);return'<button data-ir="'+x[0]+'"'+(on?' aria-current="page"':'')+'>'+x[1]+'</button>'}).join('');
- $('perfil').innerHTML='<b>'+h(D.perfil.nombre)+'</b>'+(D.perfil.edita==='*'?'Edita todas las áreas':D.perfil.edita?'Consulta todo y edita su área':D.perfil.puesto?D.perfil.puesto:'Solo consulta');
+ $('perfil').innerHTML=(D.perfil.id==='PT'?band():'')+'<b>'+h(D.perfil.nombre)+'</b>'+(D.perfil.edita==='*'?'Edita todas las áreas':D.perfil.edita?'Consulta todo y edita su área':D.perfil.puesto?D.perfil.puesto:'Solo consulta');
 }
 function kpis(){
  var l=els(),p=l.length-rev(l);
@@ -229,7 +229,7 @@ function mia(a){return D.perfil.id!=='consulta'&&a.perfil===D.perfil.nombre}
 function env(i){return D.perfil.id==='consulta'?HE.indexOf(i)>=0:aps(i).some(mia)}
 function apl(l,x){if(!l.length)return'';var ad=D.perfil.edita==='*',st=!!D.perfil.puesto;
  return'<div class="coms">'+(x?'':'<h3>'+l.length+(l.length===1?' sugerencia':' sugerencias')+'</h3>')+(x===1?plm:plg)(l.map(function(a){var o=apH(a),k='ap|'+a.id,e=bus(o.i),m=mia(a);
- return'<div class="com su">'+(x===1?'<b>'+h(e?nom(e):o.i==='gen'?'La previsión en general':a.tipo)+'</b><br>':'')+'<span class="s"><b>'+h(m&&!ad?'Tú':a.perfil)+'</b>'+(a.nombre?' ('+h(a.nombre)+')':'')+' · '+h(fes(a.fecha))+'</span>'+(m&&ED===k?'<form data-f="miap" data-id="'+h(a.id)+'"><label>Editar lo enviado<textarea name="texto" id="edc">'+h(o.t)+'</textarea></label><span class="es"><button class="b m">Guardar cambio</button><button type="button" class="b o m" data-edita="">Cancelar</button><button class="b o m" name="borrar" value="1">Borrar</button></span></form>':'<p>'+(br(o.t)||'Solo valoración')+(a.valoracion?'<br><span class="s">Utilidad: '+h(a.valoracion)+' de 5</span>':'')+'</p>'+(o.or?'<details class="mas" data-d="or'+h(a.id)+'"'+(abiertos['or'+a.id]?' open':'')+'><summary>Traducción automática. Ver el original en portugués</summary><p lang="pt" translate="no">'+br(o.or)+'</p></details>':'')+(m?'<button type="button" class="b o m" data-edita="'+h(k)+'">Editar</button>':ad?'<button type="button" class="b o m" data-borraap="'+h(a.id)+'">Borrar</button>':''))+'</div>'}),'s'+apH(l[0]).i+l[0].area)+'</div>'}
+ return'<div class="com su">'+(x===1?'<b>'+h(e?nom(e):o.i==='gen'?'La previsión en general':a.tipo)+'</b><br>':'')+'<span class="s"><b>'+h(m&&!ad?'Tú':a.perfil)+'</b>'+(a.nombre?' ('+h(a.nombre)+')':'')+' · '+h(fes(a.fecha))+'</span>'+(m&&ED===k?'<form data-f="miap" data-id="'+h(a.id)+'"><label>Editar lo enviado<textarea name="texto" id="edc">'+h(o.t)+'</textarea></label><span class="es"><button class="b m">Guardar cambio</button><button type="button" class="b o m" data-edita="">Cancelar</button><button class="b o m" name="borrar" value="1">Borrar</button></span></form>':'<p'+(D.perfil.id==='PT'&&m?' translate="no"':'')+'>'+(br(o.t)||'Solo valoración')+(a.valoracion?'<br><span class="s">Utilidad: '+h(a.valoracion)+' de 5</span>':'')+'</p>'+(o.or?'<details class="mas" data-d="or'+h(a.id)+'"'+(abiertos['or'+a.id]?' open':'')+'><summary>Traducción automática. Ver el original en portugués</summary><p lang="pt" translate="no">'+br(o.or)+'</p></details>':'')+(m?'<button type="button" class="b o m" data-edita="'+h(k)+'">Editar</button>':ad?'<button type="button" class="b o m" data-borraap="'+h(a.id)+'">Borrar</button>':''))+'</div>'}),'s'+apH(l[0]).i+l[0].area)+'</div>'}
 function plm(l){return l.length<7?l.join(''):l.slice(0,5).join('')+'<details class="mas" data-d="masap"'+(abiertos.masap?' open':'')+'><summary>Ver '+(l.length-5)+' más</summary>'+l.slice(5).join('')+'</details>'}
 // Todo lo aportado en un área, arriba y a la vista.
 function apg(i){var g=[],ed=edita(i),su=function(t,c,p,x,b){var u=c.map(function(y){return{k:y.f.replace(/^(..).(..).(....)/,'$3-$2-$1'),f:y.f,p:y.p,t:y.t}}).concat(p.map(function(y){return{k:y.fecha,f:fes(y.fecha),p:y.perfil,t:apH(y).t}})).sort(function(a,b){return a.k<b.k?-1:a.k>b.k?1:0}).pop();if(u)g.push({n:c.length+p.length,t:t,u:u,f:u.k,x:'<div class="t" style="margin-bottom:9px"><h3>'+h(t)+'</h3>'+x+(b?'<button class="b o m" data-ficha="'+h(b)+'">Abrir la ficha</button>':'')+'</div>'})};
@@ -266,7 +266,7 @@ function turno(){
 var P={
 inicio:function(){
  var mi=D.perfil.edita&&D.perfil.edita!=='*',vi=[['Mira la Secretaría Técnica','y dinos qué no cuadra.'],['Consulta el cronograma','general o solo el de una vocalía.']];
- return'<section>'+(D.perfil.id==='PT'?'<div class="aviso" lang="pt" translate="no" style="margin:0 0 16px"><b>Olá!</b> Para leres o portal em português, abre o menu do navegador e escolhe «Traduzir». Podes escrever sempre em português: os outros vão ler em espanhol.</div>':'')+'<h1>Bienvenido al portal de la SER</h1><p style="margin-top:12px">Queremos ordenar entre todos qué hace cada vocalía y qué lleva la Secretaría Técnica. Es un borrador: nada está aprobado y tu opinión lo cambia. No evalúa a las personas.</p>'+pla()+'<h2 style="margin:20px 0 10px">Qué te pedimos</h2>'+
+ return'<section>'+(D.perfil.id==='PT'?'<div class="aviso" lang="pt" translate="no" style="margin:0 0 16px"><b>Olá!</b> Com as bandeiras de cima podes mudar entre português e espanhol. Escreve sempre em português: os outros vão ler em espanhol. A tradução é automática e pode ter erros.</div>':'')+'<h1>Bienvenido al portal de la SER</h1><p style="margin-top:12px">Queremos ordenar entre todos qué hace cada vocalía y qué lleva la Secretaría Técnica. Es un borrador: nada está aprobado y tu opinión lo cambia. No evalúa a las personas.</p>'+pla()+'<h2 style="margin:20px 0 10px">Qué te pedimos</h2>'+
  pas((mi?[['Entra en tu área','y abre cada función o tarea.'],['Elige una decisión','(mantener, modificar, eliminar…) y pulsa «Guardar revisión». Con eso basta. Horas, meses y notas son voluntarios.']]:[]).concat(vi))+
  (mi?'<p>No hace falta terminarlo de una vez: lo que guardes se queda guardado.</p>':'')+
  '<div class="es ini">'+(mi?'<button class="b" data-ir="mia">Ir a mi área</button>':'')+'<button class="b'+(mi?' o':'')+'" data-ir="reparto">Secretaría Técnica</button>'+(mi?'':'<button class="b o" data-ir="areas">Vocalías</button>')+'<button class="b o" data-ir="crono">Cronograma</button></div>'+(mi?bprog(D.perfil.edita):'')+'</section>'+turno()+'<section>'+cri()+'</section>'+
@@ -402,7 +402,18 @@ function clv(f){return f.dataset.f+(f.dataset.id||'')}
 function nomc(){if(!D||!D.perfil)return;if(!D.prog){D.prog=D.elementos.filter(function(e){return e.clase==='Programación'});D.elementos=D.elementos.filter(function(e){return e.clase!=='Programación'})}var c='Formación',l=c+' y Espiritualidad';if(D.perfil.nombre===c)D.perfil.nombre=l;D.elementos.concat(D.registros||[]).forEach(function(e){if(e.por===c)e.por=l;if(e.fuente==='Añadida en el piloto por '+c)e.fuente+=' y Espiritualidad'});(D.aportaciones||[]).forEach(function(a){if(a.perfil===c)a.perfil=l});(EN||[]).forEach(function(x){if(x.nombre===c)x.nombre=l})}
 // Boletín: se entrega como muy tarde el día 10 del mes anterior.
 function boE(){var f=new Date(),m=f.getMonth()+(f.getDate()>10?1:0);return'Próxima entrega: 10 de '+MES[m%12].toLowerCase()+', para el Boletín de '+MES[(m+1)%12].toLowerCase()+'.'}
-function pinta(){nomc();
+// Portugués, solo con el enlace de Portugal: cambia los textos ya pintados. Los que falten se piden al servidor y quedan guardados.
+var LG='pt',TR={},RV={},TN={},FA={},PI=0,NU=/\d+(?:[.,:\/]\d+)*/g;try{LG=localStorage.getItem('serLg')||'pt'}catch(e){}
+function band(){var b=function(l,t,g){return'<button type="button" data-lg="'+l+'" aria-pressed="'+(LG===l)+'"><svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true">'+g+'</svg>'+t+'</button>'};return'<span class="lg" translate="no">'+b('pt','Português','<path fill="#d22" d="M0 0h24v16H0z"/><path fill="#063" d="M0 0h9.6v16H0z"/><circle cx="9.6" cy="8" r="3.4" fill="#fd0"/>')+b('es','Español','<path fill="#c11" d="M0 0h24v16H0z"/><path fill="#fc0" d="M0 4h24v8H0z"/>')+'</span>'}
+function dic(o){for(var k in o){TR[k]=o[k];RV[o[k]]=k;var a=k.match(NU),b=o[k].match(NU);if(a&&b&&a.join()===b.join())TN[k.replace(NU,'#')]=o[k].replace(NU,'#')}}
+function tra(t){var k=t.replace(/\s+/g,' ').trim(),v=TR[k];if(v==null&&TN[k.replace(NU,'#')]){var n=k.match(NU)||[],i=0;v=TN[k.replace(NU,'#')].replace(/#/g,function(){return n[i++]})}return v==null?null:/^\s*/.exec(t)[0]+v+/\s*$/.exec(t)[0]}
+function idioma(){if(!D||!D.perfil||D.perfil.id!=='PT')return;var pt=LG==='pt',fa=[],w=document.createTreeWalker(document.body,5,{acceptNode:function(n){return n.nodeType===1?(/^(SCRIPT|STYLE)$/.test(n.tagName)||n.getAttribute('translate')==='no'?2:1):1}}),n;document.documentElement.lang=pt?'pt':'es';
+ var uno=function(o,es,pon){if(!/[a-záéíóúñ]{2}/i.test(es)||/^[A-Z]+[A-Z0-9-]*\d$/.test(es.trim()))return;if(!pt)return pon(es);var v=tra(es);if(v!=null)return pon(v);var k=es.replace(/\s+/g,' ').trim();if(!FA[k]&&fa.indexOf(k)<0)fa.push(k)};
+ while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode.tagName==='TEXTAREA')continue;if(n._es==null||n.data!==n._pt){var rv=n.data.trim();n._es=!TR[rv]&&RV[rv]||n.data}(function(x){uno(x,x._es,function(v){if(x.data!==v)x.data=v;x._pt=x.data})})(n)}
+  else['placeholder','aria-label'].forEach(function(a){if(!n.hasAttribute(a))return;var x=n,c='_'+a,v0=x.getAttribute(a);if(x[c]==null||v0!==x[c+'p'])x[c]=v0;uno(x,x[c],function(v){if(v0!==v)x.setAttribute(a,v);x[c+'p']=v})})}
+ if(fa.length&&!PI){PI=1;var l=[],q=0;fa.some(function(x){if(l.length>=60||l.length&&q+x.length>3000)return 1;l.push(x);q+=x.length});l.forEach(function(x){FA[x]=1});api('traducir',{t:l},function(r){dic(r.pt)},function(){PI=0;idioma()})}}
+new MutationObserver(function(){idioma()}).observe(document.body,{childList:true,subtree:true});
+function pinta(){nomc();if(D&&D.pt){dic(D.pt);delete D.pt}
  nav();$('v').innerHTML=P[V]();
  document.querySelectorAll('form[data-f]').forEach(function(f){var b=borr[clv(f)];if(!b)return;[].forEach.call(f.elements,function(c){if(!c.name)return;var n=c.name+(c.name==='rel'?c.value:'');if(n in b){if(c.type==='checkbox')c.checked=b[n];else c.value=b[n]}})})
 }
@@ -432,6 +443,7 @@ document.addEventListener('change',function(e){
 });
 document.addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+ if(d.lg){LG=d.lg;try{localStorage.setItem('serLg',LG)}catch(e){}$('perfil').querySelectorAll('[data-lg]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.lg===LG)});idioma();return}
  if(d.prog)return ir('programa',d.prog);
  if(d.atras)return atras();
  if(d.notas){ir('notas',d.notas);return}
