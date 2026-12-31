@@ -263,8 +263,31 @@ function turno(){
  if(de.length)ca('Cuestiones por decidir que te afectan',de.map(function(r){return'<div class="r">'+txr(r)+opi(r.id)+'</div>'}).join(''));
  return s+'<p class="s">Lo que guardes, opines o sugieras lo ve toda la SER, pero no la Secretaría Técnica.'+(D.perfil.edita?' Solo tú puedes cambiarlo o borrarlo.':' Con tu enlace no se modifica ninguna ficha.')+'</p></section>'}
 
+// Entrada de la administración: quién ha puesto algo, cuánto y qué ha sido lo último. Sale solo de lo guardado; no registra visitas.
+function actos(){var l=[],no=/^(Administración del portal|Documentación|)$/,ad=function(f,p,q,t,a,i){if(p==='Formación')p='Formación y Espiritualidad';if(!no.test(p||''))l.push({k:f.replace(/^(..).(..).(....)/,'$3-$2-$1'),f:f,p:p,q:q,t:t,a:a,i:i})};
+ D.elementos.concat(D.prog||[]).forEach(function(e){var cs=com(e,'comentario'),fu=e.actualizado?fes(e.actualizado):'',j=0,pr=e.clase==='Programación';
+  cs.forEach(function(c){if(c.p===e.por&&fu&&Math.abs(mn(c.f)-mn(fu))<4)j=1;else ad(c.f,c.p,'Comentó',e.titulo,e.area,e.id)});
+  if(fu)ad(fu,e.por,pr?'Comentó su programación':e.decision!=='Por revisar'?'Revisó: '+e.decision.toLowerCase()+(j?', con comentario':''):j?'Comentó':/^Añadida en el piloto/.test(e.fuente)&&e.version==='1'?'Añadió':'Actualizó',e.titulo,e.area,e.id);
+  ['1','2'].forEach(function(n){if(e['st'+n+'Fecha'])ad(fes(e['st'+n+'Fecha']),stn(n),'Contestó',e.titulo,'',e.id)})});
+ D.areas.forEach(function(a){var cs=com(a,'observaciones');cs.forEach(function(c){ad(c.f,c.p,'Comentó','Sobre su área',a.id)});if(a.terminada==='Sí'&&a.actualizado)ad(fes(a.actualizado),a.por,'Terminó la revisión',a.nombre,a.id)});
+ D.registros.forEach(function(r){if(r.origen==='Portal SER')ad(fes(r.fecha),r.por,'Añadió: '+r.tipo.toLowerCase(),nom(r),r.area,r.id)});
+ D.aportaciones.forEach(function(a){var o=apH(a),e=bus(o.i);ad(fes(a.fecha),a.perfil,'Sugirió',e?nom(e):o.t,e?e.area:a.area,e?e.id:'')});
+ return l.sort(function(a,b){return a.k<b.k?1:a.k>b.k?-1:0})}
+function mn(f){return Date.UTC(f.slice(6,10),f.slice(3,5)-1,f.slice(0,2),f.slice(11,13),f.slice(14,16))/6e4}
+function stn(n){return D.oficina.nombres[n==='1'?'Jornada completa':'Media jornada']}
+function marcha(){var ac=actos(),T=els(),pe=D.areas.filter(function(a){return a.id!=='EG'}).map(function(a){var l=els(a.id);return{t:a.nombre,r:a.responsable,p:a.nombre,h:rev(l),n:l.length,q:'fichas revisadas',z:a.terminada==='Sí',b:'data-area="'+a.id+'"'}});
+ pe.push({t:'Portugal',r:'',p:'Portugal',n:0,b:'data-ir="aportar"'});
+ ['1','2'].forEach(function(n){var l=T.filter(function(e){return e.clase==='Tarea'&&e['st'+n+'Fecha']}).length,x=asig(n==='1'?'Jornada completa':'Media jornada').concat(asig('Las dos')).length;pe.push({t:stn(n),r:'',p:stn(n),h:Math.min(l,x),n:x,q:'tareas contestadas',b:'data-ir="contraste"'})});
+ pe.forEach(function(x){var m=ac.filter(function(y){return y.p===x.p});x.m=m.length;x.u=m[0]});
+ var si=pe.filter(function(x){return x.m}).length,te=pe.filter(function(x){return x.z}).length;
+ pe.sort(function(a,b){var i=a.u?a.u.k:'',j=b.u?b.u.k:'';return i<j?1:i>j?-1:0});
+ return'<section><h1>Cómo va la revisión</h1>'+pla().replace('Tienes hasta','Tienen hasta').replace(/<span class="s".*?<\/span>/,'')+'<div class="kp">'+kpi(si+' de '+pe.length,'personas han puesto algo')+kpi(te+' de '+(pe.length-3),'áreas han terminado')+kpi(rev(T)+' de '+T.length,'fichas revisadas')+kpi(D.aportaciones.length,'sugerencias recibidas')+'</div><div class="es ini"><button class="b" data-recarga="1">Actualizar</button><button class="b o" data-ir="cuadro">Cuadro de mando</button><button class="b o" data-ir="contraste">Contraste</button></div></section>'+
+ '<section><h2>Quién va poniendo</h2><div class="g">'+pe.map(function(x){var q=x.n?Math.round(x.h/x.n*100):0;return'<button class="t" '+x.b+'><h3>'+h(x.t)+'</h3>'+(x.r?'<span class="s">'+h(x.r)+'</span>':'')+'<span class="es">'+(x.z?et2('Ha terminado','ve'):x.m?et2('En marcha','am'):et2('Aún no ha puesto nada',''))+'</span>'+(x.n?'<span class="av"><span class="s"><b>'+x.h+' de '+x.n+'</b> '+x.q+'</span><span class="bm" role="img" aria-label="'+q+' %"><i style="width:'+q+'%"></i></span></span>':'')+(x.u?'<span class="s">Lo último: '+h(x.u.f)+'</span>':'')+'</button>'}).join('')+'</div><p class="s" style="margin-top:10px">Solo cuenta lo que se guarda. Si alguien ha entrado sin guardar nada, aquí no se ve. Mide la revisión, no a las personas.</p></section>'+
+ '<section><h2>Lo último</h2><div class="t">'+(ac.slice(0,12).map(function(x){return'<div class="r"><span class="s"><b>'+h(x.p)+'</b> · '+h(x.f)+'</span><p>'+h(x.q)+(x.t?'<br><b class="pv">'+h(x.t)+'</b>':'')+'</p>'+(x.a?'<button class="b o m" data-area="'+h(x.a)+'"'+(x.i?' data-abre="'+h(x.i)+'"':'')+'>Ver</button>':'')+'</div>'}).join('')||'<p>Todavía no hay nada guardado.</p>')+'</div></section>'}
+
 var P={
 inicio:function(){
+ if(D.perfil.edita==='*')return marcha();
  var mi=D.perfil.edita&&D.perfil.edita!=='*',vi=[['Mira la Secretaría Técnica','y dinos si falta o sobra alguna tarea, si las horas o los meses no son realistas, o si algo podría llevarlo tu área.'],['Consulta el cronograma','general o solo el de una vocalía.']];
  return'<section>'+(D.perfil.id==='PT'?'<div class="aviso" lang="pt" translate="no" style="margin:0 0 16px"><b>Olá!</b> Com as bandeiras de cima podes mudar entre português e espanhol. Escreve sempre em português: os outros vão ler em espanhol. A tradução é automática e pode ter erros.</div>':'')+'<h1>Bienvenido al portal de la SER</h1><p style="margin-top:12px">Queremos ordenar entre todos qué hace cada vocalía y qué lleva la Secretaría Técnica. Es un borrador: nada está aprobado y tu opinión lo cambia. No evalúa a las personas.</p>'+pla()+'<h2 style="margin:20px 0 10px">Qué te pedimos</h2>'+
  pas((mi?[['Entra en tu área','y abre cada función o tarea.'],['Elige una decisión','(mantener, modificar, eliminar…) y pulsa «Guardar revisión». Con eso basta. Horas, meses y notas son voluntarios.']]:[]).concat(vi))+
@@ -456,6 +479,7 @@ document.addEventListener('click',function(e){
  if(d.lg){LG=d.lg;try{localStorage.setItem('serLg',LG)}catch(e){}$('perfil').querySelectorAll('[data-lg]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.lg===LG)});idioma();return}
  if(d.prog)return ir('programa',d.prog);
  if(d.atras)return atras();
+ if(d.recarga){b.disabled=true;b.textContent='Actualizando…';return api('cargar',{},function(x){D=x;pinta();avisar('Actualizado.')},function(m){if(m)pinta()})}
  if(d.notas){ir('notas',d.notas);return}
  if(d.ficha){abiertos[d.ficha]=true;if(V==='notas')ir('area',A);else pinta();var fi=document.querySelector('details[data-d="'+d.ficha+'"]');if(fi)fi.scrollIntoView({behavior:'smooth'});return}
  if(d.borraap){if(!d.seguro){d.seguro=1;b.textContent='Confirmar borrado';return}b.disabled=true;return api('miAportacion',{id:d.borraap,borrar:1},function(x){D=x;pinta();avisar('Borrado.')},function(m){if(m)pinta()})}
