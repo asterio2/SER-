@@ -265,7 +265,7 @@ function turno(){
 
 var P={
 inicio:function(){
- var mi=D.perfil.edita&&D.perfil.edita!=='*',vi=[['Mira la Secretaría Técnica','y dinos qué no cuadra.'],['Consulta el cronograma','general o solo el de una vocalía.']];
+ var mi=D.perfil.edita&&D.perfil.edita!=='*',vi=[['Mira la Secretaría Técnica','y dinos si falta o sobra alguna tarea, si las horas o los meses no son realistas, o si algo podría llevarlo tu área.'],['Consulta el cronograma','general o solo el de una vocalía.']];
  return'<section>'+(D.perfil.id==='PT'?'<div class="aviso" lang="pt" translate="no" style="margin:0 0 16px"><b>Olá!</b> Com as bandeiras de cima podes mudar entre português e espanhol. Escreve sempre em português: os outros vão ler em espanhol. A tradução é automática e pode ter erros.</div>':'')+'<h1>Bienvenido al portal de la SER</h1><p style="margin-top:12px">Queremos ordenar entre todos qué hace cada vocalía y qué lleva la Secretaría Técnica. Es un borrador: nada está aprobado y tu opinión lo cambia. No evalúa a las personas.</p>'+pla()+'<h2 style="margin:20px 0 10px">Qué te pedimos</h2>'+
  pas((mi?[['Entra en tu área','y abre cada función o tarea.'],['Elige una decisión','(mantener, modificar, eliminar…) y pulsa «Guardar revisión». Con eso basta. Horas, meses y notas son voluntarios.']]:[]).concat(vi))+
  (mi?'<p>No hace falta terminarlo de una vez: lo que guardes se queda guardado.</p>':'')+
